@@ -31,12 +31,12 @@ for (const f of fs.readdirSync(PUB).filter(f => f.endsWith('.html'))) {
     inlineHashes.add(`'sha256-${crypto.createHash('sha256').update(m[1]).digest('base64')}'`);
 }
 const CSP = ["default-src 'self'", `script-src 'self' ${[...inlineHashes].join(' ')}`, "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:", "connect-src 'self'", "font-src 'self' data:", "frame-ancestors 'none'", "base-uri 'none'",
+  "img-src 'self' data: blob:", "connect-src 'self'", "font-src 'self' data:", "frame-ancestors " + (process.env.TG_FRAME_ANCESTORS || "'none'"), "base-uri 'none'",
   "form-action 'self'", "object-src 'none'"].join('; ');
 app.use((req, res, next) => {
   res.setHeader('Content-Security-Policy', CSP);
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'DENY');
+  if (!process.env.TG_FRAME_ANCESTORS) res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'same-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   if (req.path.startsWith('/api/')) res.setHeader('Cache-Control', 'no-store');
@@ -82,7 +82,7 @@ if (require.main === module) {
     console.log(`  Staff admin  http://localhost:${PORT}/admin`);
     console.log(`  Campaign     http://localhost:${PORT}/offer/pilot?utm_campaign=pilot-launch\n`);
     console.log('  Test accounts (test data only):');
-    console.log('    Staff    admin@travelgate.test     /  ' + (process.env.ADMIN_PASSWORD ? '(password from ADMIN_PASSWORD)' : 'Admin#2026test'));
+    console.log('    Staff    admin@travelgate.test     /  ' + (process.env.ADMIN_PASSWORD ? '(password from ADMIN_PASSWORD)' : process.env.TG_PUBLIC === '1' ? '(see the staff password above)' : 'Admin#2026test'));
     console.log('    Customer buyer@cairo-airport.test  /  Buyer#2026test\n');
   });
 }

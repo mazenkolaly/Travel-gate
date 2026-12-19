@@ -44,6 +44,16 @@ const TEST_ACCOUNTS = [
 
 function rnd(seed) { let s = seed; return () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648; }
 
+// Online (TG_PUBLIC=1) the staff password never uses the test password that is written in the code:
+// it comes from the ADMIN_PASSWORD secret, or a random one is made and printed once in the server log.
+function adminPassword(testPw) {
+  if (process.env.ADMIN_PASSWORD) return process.env.ADMIN_PASSWORD;
+  if (process.env.TG_PUBLIC !== '1') return testPw;
+  const pw = 'Tg-' + require('crypto').randomBytes(9).toString('base64url');
+  console.log('  Staff password for this run (admin@travelgate.test): ' + pw + '  – set the ADMIN_PASSWORD secret to choose your own.');
+  return pw;
+}
+
 function seed() {
   if (D.one('SELECT COUNT(*) n FROM product').n > 0) return false;
   D.tx(() => {
@@ -60,9 +70,8 @@ function seed() {
       D.run('INSERT INTO stock_movement(product_id, change, reason) VALUES ((SELECT id FROM product WHERE sku=?), ?, ?)', sku, stock, 'Opening stock');
     }
     for (const [email, pw, name, org, job, role] of TEST_ACCOUNTS)
-      // Online: the staff password comes from the ADMIN_PASSWORD setting, never from the code
       D.run('INSERT INTO customer(email,password_hash,full_name,organization,job_title,role) VALUES (?,?,?,?,?,?)', email,
-        bcrypt.hashSync(role === 'admin' && process.env.ADMIN_PASSWORD ? process.env.ADMIN_PASSWORD : pw, 12), name, org, job, role);
+        bcrypt.hashSync(role === 'admin' ? adminPassword(pw) : pw, 12), name, org, job, role);
     seedSample();
   });
   return true;
