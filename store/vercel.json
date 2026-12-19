@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{public/**,node_modules/three/build/three.module.js,node_modules/three/examples/jsm/controls/OrbitControls.js,node_modules/three/examples/jsm/environments/RoomEnvironment.js,node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js}",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index.js" }]
+}
