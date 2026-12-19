@@ -36,7 +36,9 @@ class Client {
     r = await c.req('GET', '/api/products?q=printer'); ok(r.data.length >= 2 && r.data.every(p => /print/i.test(p.name + p.short_desc)), 'search “printer”');
     r = await c.req('GET', '/api/products?category=parts&sort=price_asc');
     ok(r.data.every(p => p.category_slug === 'parts') && r.data.every((p, i, a) => !i || a[i - 1].price <= p.price), 'filter by category + sort by price');
-    r = await c.req('GET', '/api/products?in_stock=1'); ok(r.data.every(p => p.stock > 0), 'in-stock filter');
+    r = await c.req('GET', '/api/products?in_stock=1');
+    const svc = (await c.req('GET', '/api/products/maintenance-station-a')).data;
+    ok(r.data.every(p => p.in_stock) && !r.data.some(p => p.slug === 'bag-scale-module') && svc.tracks_stock === false && svc.stock === null, 'in-stock filter (services have no stock)');
     r = await c.req('GET', '/api/products/station-b'); ok(r.status === 200 && r.data.specs.length > 0, 'product detail page data');
     const stationB = r.data, scanner = (await c.req('GET', '/api/products/barcode-scanner')).data;
 

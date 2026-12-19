@@ -64,10 +64,11 @@ function seed() {
       const k = BY_SLUG[slug];
       if (!k) throw new Error('Product missing in catalog.js: ' + slug);
       name = k.name[0]; price = k.price; lead = k.lead;
+      if (!D.STOCK_CATS.includes(c)) stock = 0;   // services and software licences have no stock
       const short = k.short[0], desc = k.desc[0], specs = k.specs.map(x => [x[0], x[2]]);
       D.run(`INSERT INTO product(sku,slug,name,category_id,short_desc,description,specs,price,unit,stock,lead_time_days,supplier,image,featured)
              VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, sku, slug, name, cat[c], short, desc, JSON.stringify(specs), price, unit, stock, lead, supplier, '/images/products/' + image, featured);
-      D.run('INSERT INTO stock_movement(product_id, change, reason) VALUES ((SELECT id FROM product WHERE sku=?), ?, ?)', sku, stock, 'Opening stock');
+      if (D.STOCK_CATS.includes(c)) D.run('INSERT INTO stock_movement(product_id, change, reason) VALUES ((SELECT id FROM product WHERE sku=?), ?, ?)', sku, stock, 'Opening stock');
     }
     for (const [email, pw, name, org, job, role] of TEST_ACCOUNTS)
       D.run('INSERT INTO customer(email,password_hash,full_name,organization,job_title,role) VALUES (?,?,?,?,?,?)', email,

@@ -19,7 +19,9 @@
     var d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d);
     setTimeout(function () { d.remove(); }, 2600);
   };
+  // Only machines and spare parts have stock; services and software licences show no stock line.
   window.stockLabel = function (p) {
+    if (p.tracks_stock === false || p.stock === null || p.stock === undefined) return "";
     if (p.stock <= 0) return '<span class="stock out">Out of stock · made to order</span>';
     if (p.stock <= 3) return '<span class="stock low">Only ' + p.stock + " left</span>";
     return '<span class="stock in">In stock (' + p.stock + ")</span>";

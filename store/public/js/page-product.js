@@ -12,7 +12,7 @@
           "<h1>" + esc(p.name) + "</h1>" +
           '<p class="lead" style="font-size:1rem">' + esc(p.short_desc) + "</p>" +
           '<div class="price" style="font-size:1.6rem">' + egp(p.price) + ' <small>per ' + esc(p.unit) + " · before 14 % VAT</small></div>" +
-          '<div class="meta-list" style="margin-top:8px">' + stockLabel(p) + "<span>🚚 Delivery in about " + p.lead_time_days + " days</span></div>" +
+          '<div class="meta-list" style="margin-top:8px">' + stockLabel(p) + (p.tracks_stock === false ? "<span>📅 Scheduled within about " + p.lead_time_days + " days of your order</span>" : "<span>🚚 Delivery in about " + p.lead_time_days + " days</span>") + "</div>" +
           '<div class="buy"><div class="qty"><button type="button" id="minus" aria-label="Less">−</button><input id="q" type="number" min="1" max="99" value="1" aria-label="Quantity"><button type="button" id="plus" aria-label="More">+</button></div>' +
           '<button class="btn btn-primary" id="add"' + (p.in_stock ? "" : " disabled") + ">" + (p.in_stock ? "🛒 Add to cart" : "Out of stock") + "</button>" +
           '<a class="btn btn-light" href="/cart">View cart</a></div>' +

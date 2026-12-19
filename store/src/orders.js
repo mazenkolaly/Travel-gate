@@ -10,11 +10,12 @@ const LABEL = { PENDING_PAYMENT: 'Waiting for payment', PAID: 'Paid', PROCESSING
 const round2 = n => Math.round(n * 100) / 100;
 
 function cartFor(visitorId) {
-  const items = D.all(`SELECT c.product_id, c.qty, p.name, p.slug, p.price, p.stock, p.image, p.unit, p.active, p.lead_time_days
-                       FROM cart_item c JOIN product p ON p.id = c.product_id WHERE c.visitor_id = ? ORDER BY c.added_at`, visitorId);
+  const items = D.all(`SELECT c.product_id, c.qty, p.name, p.slug, p.price, p.stock, p.image, p.unit, p.active, p.lead_time_days, (cg.slug IN ('machines','parts')) tracks_stock
+                       FROM cart_item c JOIN product p ON p.id = c.product_id JOIN category cg ON cg.id = p.category_id WHERE c.visitor_id = ? ORDER BY c.added_at`, visitorId)
+    .map(i => ({ ...i, tracks_stock: !!i.tracks_stock, stock: i.tracks_stock ? i.stock : null }));
   const subtotal = round2(items.reduce((s, i) => s + i.price * i.qty, 0));
   const vat = round2(subtotal * VAT_RATE);
-  return { items: items.map(i => ({ ...i, line_total: round2(i.price * i.qty), ok: i.active && i.qty <= i.stock })), count: items.reduce((s, i) => s + i.qty, 0), subtotal, vat, total: round2(subtotal + vat), vat_rate: VAT_RATE };
+  return { items: items.map(i => ({ ...i, line_total: round2(i.price * i.qty), ok: !!i.active && (!i.tracks_stock || i.qty <= i.stock) })), count: items.reduce((s, i) => s + i.qty, 0), subtotal, vat, total: round2(subtotal + vat), vat_rate: VAT_RATE };
 }
 
 function newOrderNo() {
@@ -29,15 +30,17 @@ function placeOrder({ customerId, visitorId, delivery_airport, delivery_address,
     if (!cart.items.length) throw userErr('Your cart is empty.');
     for (const i of cart.items) {
       if (!i.active) throw userErr(`“${i.name}” is no longer available. Remove it from the cart.`);
-      if (i.qty > i.stock) throw userErr(`Only ${i.stock} × “${i.name}” in stock. Change the quantity.`);
+      if (i.tracks_stock && i.qty > i.stock) throw userErr(`Only ${i.stock} × “${i.name}” in stock. Change the quantity.`);
     }
     const no = newOrderNo();
     const oid = Number(D.run(`INSERT INTO orders(order_no, customer_id, delivery_airport, delivery_address, po_number, notes, subtotal, vat, total, payment_method, campaign)
       VALUES (?,?,?,?,?,?,?,?,?,?,?)`, no, customerId, delivery_airport, delivery_address, po_number || '', notes || '', cart.subtotal, cart.vat, cart.total, payment_method, campaign || '').lastInsertRowid);
     for (const i of cart.items) {
       D.run('INSERT INTO order_item(order_id, product_id, product_name, unit_price, qty, line_total) VALUES (?,?,?,?,?,?)', oid, i.product_id, i.name, i.price, i.qty, i.line_total);
-      D.run('UPDATE product SET stock = stock - ?, updated_at = datetime(\'now\') WHERE id = ?', i.qty, i.product_id);
-      D.run('INSERT INTO stock_movement(product_id, change, reason, order_id) VALUES (?,?,?,?)', i.product_id, -i.qty, 'Reserved for order ' + no, oid);
+      if (i.tracks_stock) {   // services and licences have no stock
+        D.run('UPDATE product SET stock = stock - ?, updated_at = datetime(\'now\') WHERE id = ?', i.qty, i.product_id);
+        D.run('INSERT INTO stock_movement(product_id, change, reason, order_id) VALUES (?,?,?,?)', i.product_id, -i.qty, 'Reserved for order ' + no, oid);
+      }
     }
     D.run('INSERT INTO payment(order_id, method, amount, status, provider) VALUES (?,?,?,?,?)', oid, payment_method, cart.total, 'PENDING',
       payment_method === 'CARD_TEST' ? 'Travelgate test gateway (sandbox)' : payment_method === 'BANK_TRANSFER' ? 'Bank transfer – NBE (manual check)' : 'Government purchase order (net 30)');
@@ -93,7 +96,7 @@ function advance(orderId, status, staffId, note) {
     if (ship) D.run('UPDATE shipment SET status = ? WHERE order_id = ?', ship, orderId);
     if (status === 'INSTALLED') D.run("UPDATE crm_case SET status='CLOSED' WHERE order_id = ?", orderId);
     if (status === 'CANCELLED') {
-      for (const i of D.all('SELECT product_id, qty FROM order_item WHERE order_id = ?', orderId)) {
+      for (const i of D.all('SELECT product_id, qty FROM order_item WHERE order_id = ?', orderId).filter(i => D.tracksStock(i.product_id))) {
         D.run('UPDATE product SET stock = stock + ? WHERE id = ?', i.qty, i.product_id);
         D.run('INSERT INTO stock_movement(product_id, change, reason, order_id) VALUES (?,?,?,?)', i.product_id, i.qty, 'Returned to stock – order cancelled', orderId);
       }

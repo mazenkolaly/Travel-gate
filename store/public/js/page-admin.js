@@ -129,7 +129,7 @@
     api("GET", "/admin/products").then(function (list) {
       window.__products = list;
       document.getElementById("plist").innerHTML = '<table class="list"><thead><tr><th>SKU</th><th>Product</th><th>Category</th><th class=right>Price</th><th class=right>Stock</th><th>Shown</th><th></th></tr></thead><tbody>' +
-        list.map(function (p) { return '<tr data-id="' + p.id + '"><td>' + esc(p.sku) + "</td><td>" + esc(p.name) + "</td><td>" + esc(p.category) + "</td><td class=right>" + egp(p.price) + '</td><td class=right><input type="number" min="0" value="' + p.stock + '" style="width:80px" data-stock> <button class="btn btn-light btn-sm" data-save-stock>Save</button></td><td>' + (p.active ? "✅" : "🚫") + '</td><td><button class="btn btn-outline btn-sm" data-edit>Edit</button></td></tr>'; }).join("") + "</tbody></table>";
+        list.map(function (p) { return '<tr data-id="' + p.id + '"><td>' + esc(p.sku) + "</td><td>" + esc(p.name) + "</td><td>" + esc(p.category) + "</td><td class=right>" + egp(p.price) + '</td><td class=right>' + (p.tracks_stock ? '<input type="number" min="0" value="' + p.stock + '" style="width:80px" data-stock> <button class="btn btn-light btn-sm" data-save-stock>Save</button>' : '<span class="count" title="Services and licences have no stock">— no stock</span>') + '</td><td>' + (p.active ? "✅" : "🚫") + '</td><td><button class="btn btn-outline btn-sm" data-edit>Edit</button></td></tr>'; }).join("") + "</tbody></table>";
       document.getElementById("plist").onclick = function (e) {
         var tr = e.target.closest("tr[data-id]"); if (!tr) return; var p = list.find(function (x) { return x.id == tr.dataset.id; });
         if (e.target.hasAttribute("data-edit")) productForm(p);
@@ -144,13 +144,15 @@
       [["machines", "Self-service machines"], ["software", "Software & licences"], ["services", "Services & support"], ["parts", "Spare parts & consumables"]].map(function (c) { return '<option value="' + c[0] + '"' + (v.category === c[0] ? " selected" : "") + ">" + c[1] + "</option>"; }).join("") + "</select></div></div>" +
       '<div class="field"><label>Name</label><input name="name" value="' + esc(v.name) + '"></div>' +
       '<div class="form-grid"><div class="field"><label>Price (EGP, before VAT)</label><input name="price" type="number" min="0" value="' + v.price + '"></div><div class="field"><label>Unit</label><input name="unit" value="' + esc(v.unit) + '"></div>' +
-      '<div class="field"><label>Stock</label><input name="stock" type="number" min="0" value="' + v.stock + '"></div><div class="field"><label>Lead time (days)</label><input name="lead_time_days" type="number" min="0" value="' + v.lead_time_days + '"></div></div>' +
+      '<div class="field" id="stockf"><label>Stock</label><input name="stock" type="number" min="0" value="' + v.stock + '"><small>Only machines and spare parts have stock.</small></div><div class="field"><label>Lead time (days)</label><input name="lead_time_days" type="number" min="0" value="' + v.lead_time_days + '"></div></div>' +
       '<div class="field"><label>Supplier (SCM)</label><input name="supplier" value="' + esc(v.supplier) + '"></div>' +
       '<div class="field"><label>Short description</label><input name="short_desc" value="' + esc(v.short_desc) + '"></div>' +
       '<div class="field"><label>Description</label><textarea name="description" rows="4">' + esc(v.description) + "</textarea></div>" +
       '<label><input type="checkbox" name="active"' + (v.active ? " checked" : "") + '> Shown in the shop</label> &nbsp; <label><input type="checkbox" name="featured"' + (v.featured ? " checked" : "") + "> Featured</label>" +
       '<div id="perr" class="msg err"></div><div class="inline-form"><button class="btn btn-primary">' + (p ? "Save changes" : "Create product") + "</button>" + (p ? '<button type="button" class="btn btn-outline" id="del">Delete</button>' : "") + "</div></form>");
     var f = d.querySelector("#pf");
+    var stockShown = function () { var s = f.elements.category.value; d.querySelector("#stockf").hidden = !(s === "machines" || s === "parts"); };
+    f.elements.category.addEventListener("change", stockShown); stockShown();
     f.onsubmit = function (e) {
       e.preventDefault(); var b = {};
       ["sku", "category", "name", "unit", "supplier", "short_desc", "description"].forEach(function (k) { b[k] = f.elements[k].value.trim(); });

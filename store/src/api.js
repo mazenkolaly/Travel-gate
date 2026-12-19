@@ -14,7 +14,8 @@ const wrap = fn => (req, res) => { try { const out = fn(req, res); if (out && ou
 function fail(res, e) { if (e.user) return bad(res, e.message); console.error(e); bad(res, 'Something went wrong. Please try again.', 500); }
 
 const PUB = p => p && ({ id: p.id, sku: p.sku, slug: p.slug, name: p.name, category: p.category, category_slug: p.category_slug, short_desc: p.short_desc,
-  description: p.description, specs: JSON.parse(p.specs || '[]'), price: p.price, unit: p.unit, stock: p.stock, in_stock: p.stock > 0,
+  description: p.description, specs: JSON.parse(p.specs || '[]'), price: p.price, unit: p.unit, tracks_stock: D.STOCK_CATS.includes(p.category_slug),
+  stock: D.STOCK_CATS.includes(p.category_slug) ? p.stock : null, in_stock: D.STOCK_CATS.includes(p.category_slug) ? p.stock > 0 : true,
   lead_time_days: p.lead_time_days, image: p.image, featured: !!p.featured });
 const PSQL = `SELECT p.*, c.name category, c.slug category_slug FROM product p JOIN category c ON c.id = p.category_id`;
 
@@ -32,7 +33,7 @@ r.get('/products', wrap((req, res) => {
   const where = ['p.active = 1']; const params = [];
   if (q) { where.push('(p.name LIKE ? OR p.short_desc LIKE ? OR p.sku LIKE ? OR c.name LIKE ?)'); const l = `%${q.replace(/[%_]/g, '')}%`; params.push(l, l, l, l); }
   if (cat) { where.push('c.slug = ?'); params.push(cat); }
-  if (req.query.in_stock === '1') where.push('p.stock > 0');
+  if (req.query.in_stock === '1') where.push(`(p.stock > 0 OR NOT ${D.STOCK_SQL})`);
   const min = Number(req.query.min), max = Number(req.query.max);
   if (Number.isFinite(min) && req.query.min !== '' && req.query.min !== undefined) { where.push('p.price >= ?'); params.push(min); }
   if (Number.isFinite(max) && req.query.max !== '' && req.query.max !== undefined) { where.push('p.price <= ?'); params.push(max); }
@@ -64,7 +65,7 @@ r.post('/cart', wrap((req, res) => {
   if (!p || !p.active) return bad(res, 'Product not found.', 404);
   const cur = D.one('SELECT id, qty FROM cart_item WHERE visitor_id = ? AND product_id = ?', req.visitorId, pid);
   const want = (cur?.qty || 0) + qty;
-  if (want > p.stock) return bad(res, p.stock ? `Only ${p.stock} in stock.` : 'This item is out of stock right now.');
+  if (D.tracksStock(pid) && want > p.stock) return bad(res, p.stock ? `Only ${p.stock} in stock.` : 'This item is out of stock right now.');
   if (cur) D.run('UPDATE cart_item SET qty = ? WHERE id = ?', want, cur.id);
   else D.run('INSERT INTO cart_item(visitor_id, customer_id, product_id, qty) VALUES (?,?,?,?)', req.visitorId, req.user?.id ?? null, pid, qty);
   D.run("INSERT INTO event(visitor_id, type, product_id) VALUES (?, 'ADD_TO_CART', ?)", req.visitorId, pid);
@@ -75,7 +76,7 @@ r.patch('/cart/:pid', wrap((req, res) => {
   if (!S.V.int(qty, 1, 99)) return bad(res, 'Choose a quantity between 1 and 99.');
   const p = D.one('SELECT stock FROM product WHERE id = ?', pid);
   if (!p) return bad(res, 'Product not found.', 404);
-  if (qty > p.stock) return bad(res, `Only ${p.stock} in stock.`);
+  if (D.tracksStock(pid) && qty > p.stock) return bad(res, `Only ${p.stock} in stock.`);
   D.run('UPDATE cart_item SET qty = ? WHERE visitor_id = ? AND product_id = ?', qty, req.visitorId, pid);
   ok(res, O.cartFor(req.visitorId));
 }));

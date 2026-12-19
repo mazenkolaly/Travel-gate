@@ -38,8 +38,8 @@ function recommend(productIds, limit = 4) {
   const ranked = [...score.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
   const out = [];
   for (const id of ranked) {
-    const p = D.one('SELECT p.id, p.slug, p.name, p.price, p.unit, p.stock, p.image, c.name category FROM product p JOIN category c ON c.id = p.category_id WHERE p.id = ? AND p.active = 1', id);
-    if (p) out.push({ ...p, in_stock: p.stock > 0, reason: why.get(id) });
+    const p = D.one(`SELECT p.id, p.slug, p.name, p.price, p.unit, p.stock, p.image, c.name category, (${D.STOCK_SQL}) tracks_stock FROM product p JOIN category c ON c.id = p.category_id WHERE p.id = ? AND p.active = 1`, id);
+    if (p) out.push({ ...p, tracks_stock: !!p.tracks_stock, stock: p.tracks_stock ? p.stock : null, in_stock: p.tracks_stock ? p.stock > 0 : true, reason: why.get(id) });
     if (out.length >= limit) break;
   }
   return out;

@@ -39,7 +39,7 @@ r.get('/analytics', wrap((req, res) => {
   const campaign = D.all(`SELECT CASE WHEN campaign='' THEN 'No campaign' ELSE campaign END campaign,
       COUNT(DISTINCT CASE WHEN type='VISIT' THEN visitor_id END) visitors, COUNT(DISTINCT CASE WHEN type='ORDER' THEN visitor_id END) orders
       FROM event WHERE at >= ${since}${sf} GROUP BY 1`);
-  const lowStock = D.all('SELECT sku, name, stock FROM product WHERE active = 1 AND stock <= 3 ORDER BY stock');
+  const lowStock = D.all(`SELECT p.sku, p.name, p.stock FROM product p JOIN category c ON c.id = p.category_id WHERE p.active = 1 AND p.stock <= 3 AND ${D.STOCK_SQL} ORDER BY p.stock`);
   const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 : 0;
   ok(res, {
     days, include_sample: !!sample,
@@ -87,14 +87,14 @@ r.post('/orders/:no/status', wrap((req, res) => {
 
 // ---------- products (create, read, update, delete) ----------
 const cats = () => Object.fromEntries(D.all('SELECT id, slug FROM category').map(c => [c.slug, c.id]));
-r.get('/products', (req, res) => ok(res, D.all(`SELECT p.id, p.sku, p.slug, p.name, p.price, p.stock, p.active, p.featured, p.unit, p.lead_time_days, p.supplier, p.short_desc, p.description, p.image, c.slug category
-    FROM product p JOIN category c ON c.id = p.category_id ORDER BY c.id, p.name`)));
+r.get('/products', (req, res) => ok(res, D.all(`SELECT p.id, p.sku, p.slug, p.name, p.price, p.stock, p.active, p.featured, p.unit, p.lead_time_days, p.supplier, p.short_desc, p.description, p.image, c.slug category, (${D.STOCK_SQL}) tracks_stock
+    FROM product p JOIN category c ON c.id = p.category_id ORDER BY c.id, p.name`).map(p => ({ ...p, tracks_stock: !!p.tracks_stock }))));
 function validateProduct(b) {
   if (!S.V.text(b.name, 3, 120)) return 'Name: 3–120 characters.';
   if (!/^[A-Z0-9-]{3,20}$/.test(String(b.sku || ''))) return 'SKU: 3–20 capital letters, digits or dashes.';
   if (!cats()[b.category]) return 'Choose a category.';
   if (!S.V.num(Number(b.price), 0, 1e9)) return 'Price must be a number ≥ 0.';
-  if (!S.V.int(Number(b.stock), 0, 100000)) return 'Stock must be a whole number ≥ 0.';
+  if (D.STOCK_CATS.includes(b.category) && !S.V.int(Number(b.stock), 0, 100000)) return 'Stock must be a whole number ≥ 0.';
   if (!S.V.int(Number(b.lead_time_days ?? 30), 0, 365)) return 'Lead time: 0–365 days.';
   if (!S.V.text(b.short_desc, 5, 200)) return 'Short description: 5–200 characters.';
   if (!S.V.text(b.description || b.short_desc, 5, 2000)) return 'Description: 5–2000 characters.';
@@ -103,13 +103,14 @@ function validateProduct(b) {
 const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 r.post('/products', wrap((req, res) => {
   const b = req.body || {}; const e = validateProduct(b); if (e) return bad(res, e);
+  const stocked = D.STOCK_CATS.includes(b.category); if (!stocked) b.stock = 0;   // services and licences have no stock
   if (D.one('SELECT 1 FROM product WHERE sku = ?', b.sku)) return bad(res, 'This SKU already exists.');
   let slug = slugify(b.name); if (D.one('SELECT 1 FROM product WHERE slug = ?', slug)) slug += '-' + Date.now().toString(36);
   const id = Number(D.run(`INSERT INTO product(sku, slug, name, category_id, short_desc, description, price, unit, stock, lead_time_days, supplier, image, active)
      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`, b.sku, slug, b.name.trim(), cats()[b.category], b.short_desc.trim(), (b.description || b.short_desc).trim(), Number(b.price),
      S.V.text(b.unit, 1, 30) ? b.unit : 'unit', Number(b.stock), Number(b.lead_time_days ?? 30), S.V.text(b.supplier, 2, 80) ? b.supplier : 'Travelgate Assembly – Cairo',
      '/images/products/generic.svg', b.active === false ? 0 : 1).lastInsertRowid);
-  D.run('INSERT INTO stock_movement(product_id, change, reason) VALUES (?,?,?)', id, Number(b.stock), 'New product – opening stock');
+  if (stocked) D.run('INSERT INTO stock_movement(product_id, change, reason) VALUES (?,?,?)', id, Number(b.stock), 'New product – opening stock');
   S.audit(req, 'PRODUCT_CREATE', b.sku);
   ok(res, { ok: true, id });
 }));
@@ -117,14 +118,15 @@ r.put('/products/:id', wrap((req, res) => {
   const p = D.one('SELECT * FROM product WHERE id = ?', Number(req.params.id)); if (!p) return bad(res, 'Product not found.', 404);
   const b = { ...p, category: Object.entries(cats()).find(([, id]) => id === p.category_id)[0], ...req.body };
   const e = validateProduct(b); if (e) return bad(res, e);
+  const stocked = D.STOCK_CATS.includes(b.category); if (!stocked) b.stock = 0;
   if (b.sku !== p.sku && D.one('SELECT 1 FROM product WHERE sku = ?', b.sku)) return bad(res, 'This SKU already exists.');
   D.tx(() => {
     D.run(`UPDATE product SET sku=?, name=?, category_id=?, short_desc=?, description=?, price=?, unit=?, stock=?, lead_time_days=?, supplier=?, active=?, featured=?, updated_at=datetime('now') WHERE id=?`,
       b.sku, b.name.trim(), cats()[b.category], b.short_desc.trim(), (b.description || b.short_desc).trim(), Number(b.price), b.unit, Number(b.stock), Number(b.lead_time_days),
       b.supplier, b.active ? 1 : 0, b.featured ? 1 : 0, p.id);
-    if (Number(b.stock) !== p.stock) D.run('INSERT INTO stock_movement(product_id, change, reason) VALUES (?,?,?)', p.id, Number(b.stock) - p.stock, 'Stock updated by staff');
+    if (stocked && Number(b.stock) !== p.stock) D.run('INSERT INTO stock_movement(product_id, change, reason) VALUES (?,?,?)', p.id, Number(b.stock) - p.stock, 'Stock updated by staff');
   });
-  S.audit(req, 'PRODUCT_UPDATE', `${b.sku}: price ${p.price}→${b.price}, stock ${p.stock}→${b.stock}`);
+  S.audit(req, 'PRODUCT_UPDATE', `${b.sku}: price ${p.price}→${b.price}` + (stocked ? `, stock ${p.stock}→${b.stock}` : ''));
   ok(res, { ok: true });
 }));
 r.delete('/products/:id', wrap((req, res) => {
@@ -155,7 +157,7 @@ r.get('/operations', (req, res) => ok(res, {
   invoices: D.all('SELECT v.invoice_no, v.total, v.status, v.issued_at, o.order_no FROM invoice v JOIN orders o ON o.id = v.order_id ORDER BY v.id DESC LIMIT 25'),
   shipments: D.all(`SELECT s.status, s.eta, s.carrier, s.installer_team, o.order_no, o.delivery_airport FROM shipment s JOIN orders o ON o.id = s.order_id ORDER BY s.id DESC LIMIT 25`),
   stock: D.all('SELECT m.change, m.reason, m.at, p.sku, p.name, p.stock, p.supplier FROM stock_movement m JOIN product p ON p.id = m.product_id ORDER BY m.id DESC LIMIT 30'),
-  suppliers: D.all('SELECT supplier, COUNT(*) products, SUM(stock) units, SUM(CASE WHEN stock <= 3 THEN 1 ELSE 0 END) low FROM product WHERE active = 1 GROUP BY supplier'),
+  suppliers: D.all(`SELECT p.supplier, COUNT(*) products, SUM(p.stock) units, SUM(CASE WHEN p.stock <= 3 THEN 1 ELSE 0 END) low FROM product p JOIN category c ON c.id = p.category_id WHERE p.active = 1 AND ${D.STOCK_SQL} GROUP BY p.supplier`),
 }));
 r.post('/crm/:id', wrap((req, res) => {
   const st = String(req.body?.status || ''); if (!['OPEN', 'IN_PROGRESS', 'CLOSED'].includes(st)) return bad(res, 'Unknown status.');
