@@ -5,8 +5,9 @@ read its details, sign in, add it to the cart, check out with a **test** payment
 Travelgate staff manage the same order, products, stock and customers in the admin dashboard,
 and read the sales analytics.
 
-The original company website in `05 Website` is unchanged. This store contains a copy of its pages
-(home, machines in 3D, software, Paymob e-payment) and adds everything the E-Business project guide asks for.
+The store is the whole Travelgate website: home, machines in 3D, software, order & pay, shop, accounts and the staff dashboard.
+
+Online: https://travelgate-store.vercel.app · Staff dashboard: https://travelgate-store.vercel.app/admin
 
 ## 1. Run it
 
