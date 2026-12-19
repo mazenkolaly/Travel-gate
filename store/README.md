@@ -77,6 +77,6 @@ npm test
 ```
 Runs 53 checks: catalog, AI recommendations, cart, accounts, checkout, payment, ownership, admin block, lockout, staff order update, product CRUD, analytics, CRM/ERP/SCM.
 
-Product texts (names, descriptions, specs, prices, delivery times) live in ONE file: `public/js/catalog.js`. The store database (on reset) and the Travelgate Assistant both read it – edit the file, then run `reset-demo-data.bat`. Copy the same file to `05 Website/js/catalog.js` so the website assistant says the same.
+Product texts (names, descriptions, specs, prices, delivery times) live in ONE file: `public/js/catalog.js`. The store database (on reset) and the Travelgate Assistant both read it – edit the file, then run `reset-demo-data.bat`.
 
 Usability walkthrough (store must be running): `python tools/usability-walkthrough.py` – runs the 5 usability tasks on a desktop and a phone screen and saves results and screenshots in `tools/usability-results/`. Afterwards run `reset-demo-data.bat`.
