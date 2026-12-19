@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Travelgate</title>
+<meta name="description" content="Confirm your Travelgate order and choose how to pay.">
+<link rel="stylesheet" href="/css/style.css?v=15">
+<link rel="stylesheet" href="/css/store.css?v=17">
+</head>
+<body data-page="shop">
+
+<div class="page-head"><div class="container"><div class="crumbs"><a href="/">Home</a> › <a href="/cart">Cart</a> › Checkout</div><h1>Checkout</h1><p>Confirm the delivery airport, choose how your organization pays and place the order.</p></div></div>
+<main class="store"><div class="container two">
+  <form class="box" id="co" novalidate>
+    <div id="who" class="msg info"></div>
+    <h3>1 · Delivery</h3>
+    <div class="form-grid">
+      <div class="field"><label for="airport">Airport that receives the order</label><input id="airport" required maxlength="120" placeholder="e.g. Cairo International Airport – Terminal 2"></div>
+      <div class="field"><label for="po">Purchase-order number <small>(for purchase orders)</small></label><input id="po" maxlength="40" placeholder="e.g. PO-2026-1187"></div>
+    </div>
+    <div class="field"><label for="addr">Delivery address</label><input id="addr" required maxlength="200" placeholder="Street, city, country"></div>
+    <div class="field"><label for="notes">Notes for our team <small>(optional)</small></label><textarea id="notes" rows="2" maxlength="400" placeholder="Site access, preferred installation dates…"></textarea></div>
+    <h3>2 · Payment method</h3>
+    <label class="pay-opt"><input type="radio" name="pm" value="CARD_TEST" checked><span><b>💳 Card – online payment gateway (TEST mode)</b><small>Visa / Mastercard through our sandbox gateway. No real money is taken. Paid at once.</small></span></label>
+    <label class="pay-opt"><input type="radio" name="pm" value="BANK_TRANSFER"><span><b>🏦 Bank transfer</b><small>We send our bank details with the invoice. The order starts when finance confirms the transfer.</small></span></label>
+    <label class="pay-opt"><input type="radio" name="pm" value="PURCHASE_ORDER"><span><b>🏛️ Government purchase order (net 30)</b><small>For public bodies: enter your PO number. Payment due 30 days after the invoice.</small></span></label>
+    <div id="err" class="msg err"></div>
+    <button class="btn btn-primary" id="place" type="submit" style="width:100%">Place order</button>
+  </form>
+  <div class="box"><h3>Your order</h3><div id="lines"></div><div id="sum"></div><a href="/cart" class="count">← Edit cart</a></div>
+</div></main>
+<script src="/js/config.js?v=17"></script>
+<script src="/js/main.js?v=17"></script>
+<script src="/js/store.js?v=15"></script>
+<script src="/js/page-checkout.js?v=15"></script>
+</body>
+</html>

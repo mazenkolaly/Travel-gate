@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure payment (test) | Travelgate</title>
+<meta name="description" content="Pay your Travelgate order with a test card.">
+<link rel="stylesheet" href="/css/style.css?v=15">
+<link rel="stylesheet" href="/css/store.css?v=17">
+</head>
+<body data-page="shop">
+
+<div class="page-head"><div class="container"><div class="crumbs"><a href="/account">My account</a> › Payment</div><h1>Secure card payment</h1><p>Travelgate test payment gateway (sandbox).</p></div></div>
+<main class="store"><div class="container two">
+  <form class="box" id="payf" novalidate autocomplete="off">
+    <div class="test-banner">🧪 <b>TEST MODE.</b> This is a sandbox gateway – no real money is taken and card numbers are never stored. Use a test card below.</div>
+    <div class="field"><label for="card">Card number</label><input id="card" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242"></div>
+    <div class="form-grid">
+      <div class="field"><label for="exp">Expiry (MM/YY)</label><input id="exp" maxlength="5" placeholder="12/29"></div>
+      <div class="field"><label for="cvc">CVC</label><input id="cvc" inputmode="numeric" maxlength="3" placeholder="123"></div>
+    </div>
+    <div id="err" class="msg err"></div>
+    <button class="btn btn-primary" id="paybtn" style="width:100%" type="submit">Pay</button>
+    <h4 style="margin-top:20px">Test cards</h4>
+    <table class="testcards"><tr><td><code>4242 4242 4242 4242</code></td><td>Visa – approved</td></tr><tr><td><code>5555 5555 5555 4444</code></td><td>Mastercard – approved</td></tr><tr><td><code>4000 0000 0000 0002</code></td><td>Declined (insufficient funds)</td></tr></table>
+    <p class="count">Any future expiry date and any 3-digit CVC.</p>
+  </form>
+  <div class="box"><h3>Order <span id="ono"></span></h3><div id="lines"></div><div id="sum"></div></div>
+</div></main>
+<script src="/js/config.js?v=17"></script>
+<script src="/js/main.js?v=17"></script>
+<script src="/js/store.js?v=15"></script>
+<script src="/js/page-pay.js?v=15"></script>
+</body>
+</html>

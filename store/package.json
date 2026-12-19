@@ -1,0 +1,21 @@
+{
+  "name": "travelgate-ebusiness-store",
+  "version": "1.0.0",
+  "description": "Travelgate E-Business store: B2G online catalog, cart, checkout, customer accounts, admin dashboard, analytics and CRM/ERP/SCM handoff",
+  "main": "server.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "reset": "node --no-warnings server.js --reset",
+    "test": "node --no-warnings tests/run-tests.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.1.0",
+    "three": "^0.170.0"
+  }
+}

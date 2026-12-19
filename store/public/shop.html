@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop – airport self-service machines, software & parts | Travelgate</title>
+<meta name="description" content="Buy Travelgate Station A, Station B, the Travelgate Platform licence, services and original spare parts online. Search, filter and order for your airport.">
+<link rel="stylesheet" href="/css/style.css?v=15">
+<link rel="stylesheet" href="/css/store.css?v=17">
+</head>
+<body data-page="shop">
+
+<div class="page-head"><div class="container">
+  <div class="crumbs"><a href="/">Home</a> › Shop</div>
+  <h1>Travelgate online shop</h1>
+  <p>Order machines, software licences, services and original spare parts for your airport. Prices are starting prices in EGP before 14 % VAT.</p>
+</div></div>
+<main class="store"><div class="container shop-grid">
+  <aside class="filters" id="filters" aria-label="Filters">
+    <button class="filters-toggle" id="f-toggle" type="button" aria-expanded="false" aria-controls="filters">⚙ Filters &amp; categories <span>▾</span></button>
+    <div class="grp"><h4>Category</h4><div id="f-cats"></div></div>
+    <div class="grp"><h4>Availability</h4><label><input type="checkbox" id="f-stock"> In stock only</label></div>
+    <div class="grp"><h4>Price (EGP)</h4>
+      <div class="field"><input type="number" id="f-min" placeholder="Min" min="0" step="1000"></div>
+      <div class="field"><input type="number" id="f-max" placeholder="Max" min="0" step="1000"></div>
+    </div>
+    <button class="btn btn-outline btn-sm" id="f-clear" type="button">Clear filters</button>
+  </aside>
+  <section style="padding:0">
+    <div class="toolbar">
+      <form class="search" id="f-search" role="search"><input type="search" id="f-q" placeholder="Search by name, part or SKU – e.g. printer, Station B, TG-P" maxlength="60" aria-label="Search the catalog"></form>
+      <label>Sort <select id="f-sort">
+        <option value="">Featured</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="name">Name A–Z</option><option value="newest">Newest</option>
+      </select></label>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="products" id="grid"></div>
+  </section>
+</div></main>
+<script src="/js/config.js?v=17"></script>
+<script src="/js/main.js?v=17"></script>
+<script src="/js/store.js?v=15"></script>
+<script src="/js/page-shop.js?v=16"></script>
+</body>
+</html>
