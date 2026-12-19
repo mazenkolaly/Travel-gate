@@ -184,3 +184,6 @@ table.list th { background: none; color: var(--muted); }
 .steps.howto { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0; }
 @media (max-width: 900px) { .steps.howto { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .steps.howto { grid-template-columns: 1fr; } }
+
+/* multi-station maintenance discount row */
+.sum.disc { color: #1e9e6a; font-weight: 700; }

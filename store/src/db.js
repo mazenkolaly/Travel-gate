@@ -196,7 +196,7 @@ function tx(fn) {
   catch (e) { db.exec('ROLLBACK'); throw e; }
 }
 
-// Only physical goods have stock: machines and spare parts. Services and software licences are never "out of stock".
+// Only physical goods have stock: machines and consumables (category slug "parts"). Services and software licences are never "out of stock".
 const STOCK_CATS = ['machines', 'parts'];
 const STOCK_SQL = "c.slug IN ('machines','parts')";
 const tracksStock = productId => !!one(`SELECT 1 x FROM product p JOIN category c ON c.id = p.category_id WHERE p.id = ? AND ${STOCK_SQL}`, productId);

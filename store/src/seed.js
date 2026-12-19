@@ -7,7 +7,7 @@ const CATEGORIES = [
   ['machines', 'Self-service machines', 'Complete Travelgate stations for airports.'],
   ['software', 'Software & licences', 'The Travelgate Platform and its add-on modules.'],
   ['services', 'Services & support', 'Installation, training and maintenance contracts.'],
-  ['parts', 'Spare parts & consumables', 'Original replacement parts and printer supplies.'],
+  ['parts', 'Consumables', 'Boarding-pass paper and bag-tag rolls. Replacement parts are included in the maintenance contracts.'],
 ];
 
 // [sku, slug, name, category, price, unit, stock, lead, featured, image, supplier]
@@ -24,13 +24,6 @@ const PRODUCTS = [
   ['TG-SV-MA', 'maintenance-station-a', 'Maintenance Contract – Station A (1 year)', 'services', 48000, 'station / year', 40, 3, 0, 'maintenance.svg', 'Travelgate Field Services'],
   ['TG-SV-MB', 'maintenance-station-b', 'Maintenance Contract – Station B (1 year)', 'services', 36000, 'station / year', 40, 3, 0, 'maintenance.svg', 'Travelgate Field Services'],
   ['TG-SV-TRN', 'extra-training-day', 'Extra Staff Training Day', 'services', 15000, 'day', 60, 7, 0, 'training.svg', 'Travelgate Field Services'],
-  ['TG-P-BPR', 'boarding-pass-printer', 'Boarding Pass Printer Module', 'parts', 28000, 'unit', 14, 10, 0, 'printer.svg', 'PrintTech Components – Alexandria'],
-  ['TG-P-TAG', 'bag-tag-printer', 'Bag Tag Printer Module', 'parts', 34000, 'unit', 9, 10, 0, 'tag.svg', 'PrintTech Components – Alexandria'],
-  ['TG-P-PPR', 'passport-reader', 'Passport / ID Reader', 'parts', 38000, 'unit', 12, 10, 0, 'reader.svg', 'SecureDoc Devices – Cairo'],
-  ['TG-P-CAM', 'live-face-camera', 'HD Live-Face Camera', 'parts', 13000, 'unit', 15, 10, 0, 'camera.svg', 'SecureDoc Devices – Cairo'],
-  ['TG-P-SCN', 'barcode-scanner', '2D Barcode Scanner', 'parts', 6500, 'unit', 30, 5, 0, 'scanner.svg', 'PrintTech Components – Alexandria'],
-  ['TG-P-SCL', 'bag-scale-module', 'Digital Bag Scale Module', 'parts', 24000, 'unit', 0, 21, 0, 'scale.svg', 'WeighRight Industries – 10th of Ramadan'],
-  ['TG-P-SNS', 'conveyor-sensor', 'Conveyor Movement Sensor Kit', 'parts', 3500, 'kit', 25, 5, 0, 'sensor.svg', 'WeighRight Industries – 10th of Ramadan'],
   ['TG-C-PAP', 'boarding-pass-paper', 'Boarding Pass Paper Rolls (box of 10)', 'parts', 4800, 'box', 120, 3, 0, 'paper.svg', 'PrintTech Components – Alexandria'],
   ['TG-C-TAG', 'bag-tag-rolls', 'Bag Tag Rolls (box of 6)', 'parts', 6200, 'box', 80, 3, 0, 'tagroll.svg', 'PrintTech Components – Alexandria'],
 ];
@@ -91,11 +84,11 @@ function seedSample() {
     ago(60 + Math.floor(r() * 40))).lastInsertRowid));
   const products = D.all('SELECT p.id, p.name, p.price, c.slug cat FROM product p JOIN category c ON c.id = p.category_id');
   const byCat = c => products.filter(p => p.cat === c);
-  // realistic B2G mix: mostly spare parts and services, a licence now and then, a machine rarely
+  // realistic B2G mix: mostly consumables and services, a licence now and then, a machine rarely
   const pickItem = () => { const x = r();
-    if (x < 0.6) return [pick(byCat('parts')), 1 + Math.floor(r() * 3)];
-    if (x < 0.9) return [pick(byCat('services')), 1 + Math.floor(r() * 2)];
-    if (x < 0.98) return [pick(byCat('software')), 1];
+    if (x < 0.45) return [pick(byCat('parts')), 2 + Math.floor(r() * 5)];
+    if (x < 0.87) return [pick(byCat('services')), 1 + Math.floor(r() * 2)];
+    if (x < 0.97) return [pick(byCat('software')), 1];
     return [pick(byCat('machines')), 1]; };
   let orderSeq = 1;
   const statuses = ['PAID', 'PROCESSING', 'SHIPPED', 'INSTALLED', 'INSTALLED', 'PENDING_PAYMENT', 'CANCELLED'];

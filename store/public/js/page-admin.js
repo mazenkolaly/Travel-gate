@@ -141,10 +141,10 @@
     var v = p || { sku: "", name: "", category: "parts", price: 0, stock: 0, unit: "unit", lead_time_days: 14, supplier: "Travelgate Assembly – Cairo", short_desc: "", description: "", active: 1, featured: 0 };
     var d = drawer("<h2>" + (p ? "Edit " + esc(p.sku) : "New product") + '</h2><form id="pf" novalidate>' +
       '<div class="form-grid"><div class="field"><label>SKU</label><input name="sku" value="' + esc(v.sku) + '"></div><div class="field"><label>Category</label><select name="category">' +
-      [["machines", "Self-service machines"], ["software", "Software & licences"], ["services", "Services & support"], ["parts", "Spare parts & consumables"]].map(function (c) { return '<option value="' + c[0] + '"' + (v.category === c[0] ? " selected" : "") + ">" + c[1] + "</option>"; }).join("") + "</select></div></div>" +
+      [["machines", "Self-service machines"], ["software", "Software & licences"], ["services", "Services & support"], ["parts", "Consumables"]].map(function (c) { return '<option value="' + c[0] + '"' + (v.category === c[0] ? " selected" : "") + ">" + c[1] + "</option>"; }).join("") + "</select></div></div>" +
       '<div class="field"><label>Name</label><input name="name" value="' + esc(v.name) + '"></div>' +
       '<div class="form-grid"><div class="field"><label>Price (EGP, before VAT)</label><input name="price" type="number" min="0" value="' + v.price + '"></div><div class="field"><label>Unit</label><input name="unit" value="' + esc(v.unit) + '"></div>' +
-      '<div class="field" id="stockf"><label>Stock</label><input name="stock" type="number" min="0" value="' + v.stock + '"><small>Only machines and spare parts have stock.</small></div><div class="field"><label>Lead time (days)</label><input name="lead_time_days" type="number" min="0" value="' + v.lead_time_days + '"></div></div>' +
+      '<div class="field" id="stockf"><label>Stock</label><input name="stock" type="number" min="0" value="' + v.stock + '"><small>Only machines and consumables have stock.</small></div><div class="field"><label>Lead time (days)</label><input name="lead_time_days" type="number" min="0" value="' + v.lead_time_days + '"></div></div>' +
       '<div class="field"><label>Supplier (SCM)</label><input name="supplier" value="' + esc(v.supplier) + '"></div>' +
       '<div class="field"><label>Short description</label><input name="short_desc" value="' + esc(v.short_desc) + '"></div>' +
       '<div class="field"><label>Description</label><textarea name="description" rows="4">' + esc(v.description) + "</textarea></div>" +

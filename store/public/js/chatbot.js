@@ -204,10 +204,10 @@
       label: ["🔧 Maintenance & support", "🔧 الصيانة والدعم"],
       text: function () {
         return AR()
-          ? "عقد الصيانة بيشمل:" + ul(["صيانة وقائية – فحوصات، معايرة الميزان، فحص الكاميرا والطابعات والسير والحساسات", "صيانة إصلاحية وإصلاحات متخصصة", "قطع الغيار",
-              "دعم فني في مواعيد العمل", "مستوى خدمة (SLA) متفق عليه في العقد"]) + "فريقكم بيعمل الفحص الأولي، وTravelgate بتتولى الإصلاحات المتخصصة."
+          ? "عقد الصيانة بيشمل:" + ul(["صيانة وقائية – فحوصات، معايرة الميزان، فحص الكاميرا والطابعات والسير والحساسات", "صيانة إصلاحية وإصلاحات متخصصة", "<b>كل قطع الغيار</b> اللي تبوظ أو تستهلك (طابعات، سكانر، ميزان، قارئ، كاميرا) من غير تكلفة زيادة",
+              "دعم فني في مواعيد العمل", "خصم 25 % على كل عقد لو 3 محطات أو أكتر"]) + "الكسر بسبب حادثة أو سوء استخدام مش داخل في العقد – ساعتها المحطة بتتغير."
           : "Our maintenance contract includes:" + ul(["Preventive maintenance – checks, scale calibration, camera, printer, conveyor and sensor inspection", "Corrective maintenance and specialized repairs",
-              "Spare parts", "Business-hours technical support", "Service levels (SLA) agreed in your contract"]) + "Your staff do the first checks; Travelgate handles specialized repairs.";
+              "<b>All replacement parts</b> that wear out or fail (printers, scanner, scale, reader, camera) at no extra cost", "Business-hours technical support", "25 % off each contract from 3 stations"]) + "Damage from accidents or misuse is not covered – in that case the station is replaced.";
       },
       next: ["MNT_price", "MNT_remote", "install"]
     },
@@ -217,6 +217,7 @@
         return tr("<b>Maintenance contract</b> – per station per year (before VAT):", "<b>عقد الصيانة</b> – لكل محطة في السنة (قبل الضريبة):") +
           "<table class='tgc-table'><tr><td>" + tr("Station A", "المحطة A") + "</td><td><b>" + money("maintenance-station-a") + "</b></td></tr>" +
           "<tr><td>" + tr("Station B", "المحطة B") + "</td><td><b>" + money("maintenance-station-b") + "</b></td></tr></table>" +
+          tr("All replacement parts are included. <b>25 % off each contract</b> when you order for 3 or more stations.", "كل قطع الغيار داخلة. و<b>خصم 25 % على كل عقد</b> لو طلبت لـ 3 محطات أو أكتر.") +
           buyBtn("maintenance-station-a", "Order maintenance – Station A", "اطلب صيانة المحطة A") +
           buyBtn("maintenance-station-b", "Order maintenance – Station B", "اطلب صيانة المحطة B");
       },
@@ -240,7 +241,7 @@
           ["pilot-bundle", "Airport Pilot Bundle (A + B + licence + installation)", "باقة المطار التجريبية (A + B + الرخصة + التركيب)"]];
         return tr("Our starting prices in EGP, before 14 % VAT:", "أسعارنا المبدئية بالجنيه قبل ضريبة 14 %:") +
           "<table class='tgc-table'>" + rows.map(function (r) { return "<tr><td>" + tr(r[1], r[2]) + "</td><td><b>" + money(r[0]) + "</b></td></tr>"; }).join("") + "</table>" +
-          tr("Spare parts and consumables are in the store too. Add what you need to the cart and pay at checkout.", "قطع الغيار والمستهلكات موجودة في المتجر كمان. ضيف اللي محتاجه للكارت وادفع في الـ Checkout.") +
+          tr("Replacement parts are included in the maintenance contracts. Add what you need to the cart and pay at checkout.", "قطع الغيار داخلة في عقود الصيانة. ضيف اللي محتاجه للكارت وادفع في الـ Checkout.") +
           storeLink("/shop", "🛒 Open the online store", "🛒 افتح المتجر الإلكتروني");
       },
       next: ["full", "A_price", "B_price", "pay"]
@@ -309,7 +310,7 @@
         return (AR()
           ? "مفيش أكواد دفع – الطلب والدفع من المتجر الإلكتروني:" + ol(["افتح المتجر وضيف المنتجات للكارت (الأجهزة، الرخصة، الخدمات، قطع الغيار)", "سجّل دخول أو اعمل حساب لمطارك أو جهتك (مرة واحدة)", "في الـ Checkout اكتب المطار واختار طريقة الدفع",
               "ادفع: <b>كارت</b> (فيزا / ماستركارد / ميزة عن طريق Paymob)، أو <b>تحويل بنكي</b>، أو <b>أمر شراء حكومي</b> (PO) بشروط 30 يوم", "تابع الطلب والفاتورة من «حسابي»"])
-          : "No payment codes – you order and pay in our online store:" + ol(["Open the store and add products to the cart (machines, licence, services, spare parts)", "Sign in or create an account for your airport or organisation (once)", "At checkout, enter the delivery airport and choose how to pay",
+          : "No payment codes – you order and pay in our online store:" + ol(["Open the store and add products to the cart (machines, licence, services, consumables)", "Sign in or create an account for your airport or organisation (once)", "At checkout, enter the delivery airport and choose how to pay",
               "Pay by <b>card</b> (Visa / Mastercard / Meeza via Paymob), <b>bank transfer</b>, or a <b>government purchase order</b> (PO, net 30)", "Follow the order, invoice and delivery in “My account”"])) +
           storeLink("/shop", "🛒 Open the online store", "🛒 افتح المتجر الإلكتروني");
       },
@@ -386,7 +387,7 @@
     ["info", /what is|what's|what are|tell me|describe|explain|about|ايه هو|ايه هي|ايه ده|ايه دي|يعني ايه|عرفني|اشرح|احكيلي|بيعمل ايه|بتعمل ايه|وظيفه/]
   ];
   var CAT_RX = {
-    parts: /spare|parts|consumab|replacement|قطع غيار|قطع الغيار|قطع|مستهلكات|اكسسوارات/,
+    parts: /consumab|supplies|paper and tags|مستهلكات|المستهلكات|ورق وتاج/,
     services: /services|خدمات|الخدمات/,
     software: /software products|licences|licenses|البرامج|السوفت وير والرخص|الرخص/,
     machines: /machines|devices|stations|الاجهزه|اجهزه|المحطات/
@@ -506,12 +507,19 @@
     var cat = null; Object.keys(CAT_RX).some(function (c) { if (CAT_RX[c].test(t)) { cat = c; return true; } return false; });
     var pool = cat ? CAT.filter(function (p) { return p.cat === cat; }) : CAT;
 
+    // spare parts are not sold one by one: they are part of the maintenance contracts
+    if (/spare|replacement part|broken|faulty|printer|scanner|scale|camera|reader|sensor|قطع غيار|قطع الغيار|قطعه|عطلان|بايظ|باظ|طابعه|سكانر|ميزان|كاميرا|قارئ|حساس/.test(t) && !/paper|roll|tag roll|ورق|رول/.test(t) && !/station (a|b) (price|cost)/.test(t)) {
+      botSay(tr("We don't sell replacement parts one by one: <b>every part that wears out or fails is replaced free under the maintenance contract</b> (printers, scanner, scale, reader, camera, sensors). Damage from accidents or misuse is not covered. Contracts: Station A <b>" + money("maintenance-station-a") + "</b> / year, Station B <b>" + money("maintenance-station-b") + "</b> / year – 25 % off each from 3 stations.",
+        "مش بنبيع قطع الغيار لوحدها: <b>أي قطعة تبوظ أو تستهلك بتتغير ببلاش ضمن عقد الصيانة</b> (الطابعات، السكانر، الميزان، القارئ، الكاميرا، الحساسات). الكسر بسبب حادثة أو سوء استخدام مش داخل. العقود: المحطة A <b>" + money("maintenance-station-a") + "</b> في السنة، والمحطة B <b>" + money("maintenance-station-b") + "</b> في السنة – وخصم 25 % على كل عقد من 3 محطات."),
+        function () { setDyn([{ l: BY["maintenance-station-a"].name, f: function () { answerProduct(BY["maintenance-station-a"], "info"); } }, { l: BY["maintenance-station-b"].name, f: function () { answerProduct(BY["maintenance-station-b"], "info"); } }]); });
+      return true;
+    }
     // "what do you have for Station B?" → parts and services that fit that station
     var forSt = t.match(/(station|محطه)\s*(a|b)\b/);
     if (forSt && /(what|parts|spare|accessor|have|sell|for|قطع|عندكم|مستلزمات|اكسسوار|ايه اللي|لل|ل )/.test(t) && /(have|parts|spare|accessor|sell|قطع|عندكم|مستلزمات|اكسسوار|بتبيعوا)/.test(t)) {
       var st = "Station " + forSt[2].toUpperCase();
       listProducts(CAT.filter(function (p) { return (p.cat === "parts" || p.cat === "services") && p.fits[0].indexOf(st) >= 0; }),
-        tr("Spare parts and services for <b>" + st + "</b>:", "قطع الغيار والخدمات الخاصة بـ <b>" + (forSt[2] === "a" ? "المحطة A" : "المحطة B") + "</b>:"));
+        tr("Consumables and services for <b>" + st + "</b>:", "المستهلكات والخدمات الخاصة بـ <b>" + (forSt[2] === "a" ? "المحطة A" : "المحطة B") + "</b>:"));
       return true;
     }
     // comparison of two products
@@ -524,7 +532,7 @@
     if (/most expensive|highest price|اغلي|اعلي سعر/.test(t) && !found.length) { var c2 = pool.slice().sort(function (a, b) { return b.price - a.price; })[0]; answerProduct(c2, "price"); return true; }
     // a whole category or the full list
     if (cat && !found.length) { listProducts(pool, "<b>" + CATS[cat][AR() ? 1 : 0] + "</b>"); return true; }
-    if (!found.length && LIST_RX.test(t) && !intent) { botSay(tr("We sell 18 products and services in 4 categories. Choose one:", "عندنا 18 منتج وخدمة في 4 أقسام. اختار قسم:"), function () { setDyn(catChips()); }); return true; }
+    if (!found.length && LIST_RX.test(t) && !intent) { botSay(tr("We sell " + CAT.length + " products and services in " + Object.keys(CATS).length + " categories. Choose one:", "عندنا " + CAT.length + " منتج وخدمة في " + Object.keys(CATS).length + " أقسام. اختار قسم:"), function () { setDyn(catChips()); }); return true; }
 
     if (found.length) {
       var top = found.filter(function (f) { return f.s === found[0].s; }).map(function (f) { return f.p; });
@@ -549,7 +557,7 @@
     }
     // follow-up question about the last product ("how much?", "delivery?")
     if (intent && intent !== "info" && intent !== "compare" && lastProduct && BY[lastProduct]) { answerProduct(BY[lastProduct], intent); return true; }
-    if (intent === "delivery") { listProducts(CAT.slice().sort(function (a, b) { return a.lead - b.lead; }), tr("Usual delivery times: spare parts 3–21 working days, services and software 3–14, machines 40–50. Prices:", "مدة التوصيل المعتادة: قطع الغيار 3–21 يوم عمل، الخدمات والسوفت وير 3–14، الأجهزة 40–50. والأسعار:")); return true; }
+    if (intent === "delivery") { listProducts(CAT.slice().sort(function (a, b) { return a.lead - b.lead; }), tr("Usual delivery times: consumables 3 working days, services and software 3–14, machines 40–50. Prices:", "مدة التوصيل المعتادة: المستهلكات 3 أيام عمل، الخدمات والسوفت وير 3–14، الأجهزة 40–50. والأسعار:")); return true; }
     return false;
   }
   // last resort: words shared with a product name or short description

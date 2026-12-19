@@ -19,7 +19,7 @@
     var d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d);
     setTimeout(function () { d.remove(); }, 2600);
   };
-  // Only machines and spare parts have stock; services and software licences show no stock line.
+  // Only machines and consumables have stock; services and software licences show no stock line.
   window.stockLabel = function (p) {
     if (p.tracks_stock === false || p.stock === null || p.stock === undefined) return "";
     if (p.stock <= 0) return '<span class="stock out">Out of stock · made to order</span>';
@@ -40,6 +40,7 @@
   };
   window.renderSummary = function (c, el) {
     el.innerHTML = '<div class="sum"><span>Items</span><span>' + c.count + "</span></div>" +
+      (c.discount ? '<div class="sum"><span>Before discount</span><span>' + egp(c.gross) + '</span></div><div class="sum disc" title="' + esc(c.discount_note) + '"><span>🎉 Multi-station −25 % maintenance</span><span style="white-space:nowrap">− ' + egp(c.discount) + "</span></div>" : "") +
       '<div class="sum"><span>Subtotal</span><span>' + egp(c.subtotal) + "</span></div>" +
       '<div class="sum"><span>VAT (14 %)</span><span>' + egp(c.vat) + "</span></div>" +
       '<div class="sum total"><span>Total</span><span>' + egp(c.total) + "</span></div>";

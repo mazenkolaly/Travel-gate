@@ -7,11 +7,11 @@ const D = require('./db');
 
 const RULES = {
   'station-a': ['installation-training', 'maintenance-station-a', 'boarding-pass-paper', 'bag-tag-rolls', 'platform-licence'],
-  'station-b': ['installation-training', 'maintenance-station-b', 'platform-licence', 'passport-reader'],
+  'station-b': ['installation-training', 'maintenance-station-b', 'platform-licence', 'extra-training-day'],
   'pilot-bundle': ['maintenance-station-a', 'maintenance-station-b', 'analytics-module', 'boarding-pass-paper'],
   'platform-licence': ['analytics-module', 'extra-training-day'],
-  'boarding-pass-printer': ['boarding-pass-paper'], 'bag-tag-printer': ['bag-tag-rolls'],
-  'bag-scale-module': ['conveyor-sensor'], 'live-face-camera': ['passport-reader'],
+  'maintenance-station-a': ['boarding-pass-paper', 'bag-tag-rolls'], 'maintenance-station-b': ['extra-training-day'],
+  'boarding-pass-paper': ['bag-tag-rolls'], 'bag-tag-rolls': ['boarding-pass-paper'],
 };
 
 function recommend(productIds, limit = 4) {

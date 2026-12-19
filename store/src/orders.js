@@ -9,13 +9,32 @@ const NEXT = { PENDING_PAYMENT: ['PAID', 'CANCELLED'], PAID: ['PROCESSING', 'CAN
 const LABEL = { PENDING_PAYMENT: 'Waiting for payment', PAID: 'Paid', PROCESSING: 'Being prepared', SHIPPED: 'Shipped', INSTALLED: 'Delivered & installed', CANCELLED: 'Cancelled' };
 const round2 = n => Math.round(n * 100) / 100;
 
+// Multi-station discount: 25 % off every maintenance contract when the order has 3 or more stations
+// (the Pilot Bundle counts as 2) or 3 or more maintenance contracts (an airport renewing its fleet).
+const MULTI = { rate: 0.25, min: 3 };
+const STATIONS = { 'station-a': 1, 'station-b': 1, 'pilot-bundle': 2 };
+const isMaintenance = slug => /^maintenance-/.test(slug);
+
 function cartFor(visitorId) {
   const items = D.all(`SELECT c.product_id, c.qty, p.name, p.slug, p.price, p.stock, p.image, p.unit, p.active, p.lead_time_days, (cg.slug IN ('machines','parts')) tracks_stock
                        FROM cart_item c JOIN product p ON p.id = c.product_id JOIN category cg ON cg.id = p.category_id WHERE c.visitor_id = ? ORDER BY c.added_at`, visitorId)
     .map(i => ({ ...i, tracks_stock: !!i.tracks_stock, stock: i.tracks_stock ? i.stock : null }));
-  const subtotal = round2(items.reduce((s, i) => s + i.price * i.qty, 0));
+  const stations = items.reduce((s, i) => s + (STATIONS[i.slug] || 0) * i.qty, 0);
+  const contracts = items.reduce((s, i) => s + (isMaintenance(i.slug) ? i.qty : 0), 0);
+  const multi = stations >= MULTI.min || contracts >= MULTI.min;
+  const lines = items.map(i => {
+    const off = multi && isMaintenance(i.slug) ? MULTI.rate : 0;
+    const unit = round2(i.price * (1 - off));
+    return { ...i, list_price: i.price, unit_price: unit, discount: round2((i.price - unit) * i.qty), line_total: round2(unit * i.qty),
+      ok: !!i.active && (!i.tracks_stock || i.qty <= i.stock) };
+  });
+  const gross = round2(lines.reduce((s, i) => s + i.list_price * i.qty, 0));
+  const discount = round2(lines.reduce((s, i) => s + i.discount, 0));
+  const subtotal = round2(gross - discount);
   const vat = round2(subtotal * VAT_RATE);
-  return { items: items.map(i => ({ ...i, line_total: round2(i.price * i.qty), ok: !!i.active && (!i.tracks_stock || i.qty <= i.stock) })), count: items.reduce((s, i) => s + i.qty, 0), subtotal, vat, total: round2(subtotal + vat), vat_rate: VAT_RATE };
+  return { items: lines, count: items.reduce((s, i) => s + i.qty, 0), gross, discount,
+    discount_note: discount ? `Multi-station discount: ${MULTI.rate * 100} % off maintenance contracts` : '',
+    subtotal, vat, total: round2(subtotal + vat), vat_rate: VAT_RATE };
 }
 
 function newOrderNo() {
@@ -36,7 +55,8 @@ function placeOrder({ customerId, visitorId, delivery_airport, delivery_address,
     const oid = Number(D.run(`INSERT INTO orders(order_no, customer_id, delivery_airport, delivery_address, po_number, notes, subtotal, vat, total, payment_method, campaign)
       VALUES (?,?,?,?,?,?,?,?,?,?,?)`, no, customerId, delivery_airport, delivery_address, po_number || '', notes || '', cart.subtotal, cart.vat, cart.total, payment_method, campaign || '').lastInsertRowid);
     for (const i of cart.items) {
-      D.run('INSERT INTO order_item(order_id, product_id, product_name, unit_price, qty, line_total) VALUES (?,?,?,?,?,?)', oid, i.product_id, i.name, i.price, i.qty, i.line_total);
+      D.run('INSERT INTO order_item(order_id, product_id, product_name, unit_price, qty, line_total) VALUES (?,?,?,?,?,?)', oid, i.product_id,
+        i.discount ? `${i.name} (multi-station −${MULTI.rate * 100} %)` : i.name, i.unit_price, i.qty, i.line_total);
       if (i.tracks_stock) {   // services and licences have no stock
         D.run('UPDATE product SET stock = stock - ?, updated_at = datetime(\'now\') WHERE id = ?', i.qty, i.product_id);
         D.run('INSERT INTO stock_movement(product_id, change, reason, order_id) VALUES (?,?,?,?)', i.product_id, -i.qty, 'Reserved for order ' + no, oid);

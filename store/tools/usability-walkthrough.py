@@ -38,12 +38,12 @@ async def search(r,pg):
   box=pg.locator('header input[type=search]')
   if not await box.first.is_visible():
     r.notes.append('Search box not visible'); return False
-  await r.type(box,'barcode scanner',enter=True)
+  await r.type(box,'maintenance',enter=True)
   await r.snap('results')
-  await r.click(pg.locator('#grid a', has_text='Barcode').or_(pg.locator('#grid a', has_text='barcode')))
-  t=await pg.inner_text('#pd'); return 'scanner' in t.lower() and 'EGP' in t
+  await r.click(pg.locator('#grid a', has_text='Station B').filter(has_text='Maintenance'))
+  t=await pg.inner_text('#pd'); return 'maintenance' in t.lower() and 'station b' in t.lower() and 'EGP' in t
 async def cart(r,pg):
-  for slug in ['barcode-scanner','boarding-pass-paper']:
+  for slug in ['bag-tag-rolls','boarding-pass-paper']:
     await pg.goto(B+'/product/'+slug); await pg.wait_for_timeout(700)
     if not await pg.locator('#add').count():
       await pg.goto(B+'/shop'); await pg.wait_for_timeout(500); r.notes.append('slug '+slug+' missing')

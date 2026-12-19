@@ -6,7 +6,7 @@
     if (!c.items.length) { items.innerHTML = '<div class="empty">Your cart is empty. <a href="/shop">Browse the shop →</a></div>'; return; }
     items.innerHTML = c.items.map(function (i) {
       return '<div class="citem" data-id="' + i.product_id + '"><img src="' + esc(i.image) + '" alt="">' +
-        '<div class="nm"><a href="/product/' + esc(i.slug) + '">' + esc(i.name) + "</a><small>" + egp(i.price) + " / " + esc(i.unit) + (i.ok ? "" : ' · <b style="color:#c0392b">only ' + i.stock + " in stock</b>") + "</small></div>" +
+        '<div class="nm"><a href="/product/' + esc(i.slug) + '">' + esc(i.name) + "</a><small>" + (i.discount ? "<s>" + egp(i.list_price) + "</s> <b style=\"color:#1e9e6a\">" + egp(i.unit_price) + "</b>" : egp(i.price)) + " / " + esc(i.unit) + (i.ok ? "" : ' · <b style="color:#c0392b">only ' + i.stock + " in stock</b>") + "</small></div>" +
         '<div class="qty"><button type="button" data-d="-1" aria-label="Less">−</button><input type="number" min="1" max="99" value="' + i.qty + '" aria-label="Quantity"><button type="button" data-d="1" aria-label="More">+</button></div>' +
         '<div class="lt">' + egp(i.line_total) + "</div>" +
         '<button class="icon-btn" data-rm title="Remove" aria-label="Remove">✕</button></div>';
