@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Machines in 3D | Travelgate Station A & Station B</title>
+<meta name="description" content="Explore Travelgate Station A (Self Check-in & Baggage Drop) and Station B (Self-Immigration) in interactive 3D: rotate, take apart and see every part inside.">
+<link rel="stylesheet" href="css/style.css?v=15">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body data-page="machines">
+
+<section class="page-hero" style="padding:56px 0">
+  <div class="container">
+    <span class="eyebrow">Our machines in 3D</span>
+    <h1>See inside every Travelgate station</h1>
+    <p class="lead">Drag to turn the machine, scroll to zoom, and press <b>Take apart</b> to see how it is built. Click any part to see what it does.</p>
+  </div>
+</section>
+
+<!-- STATION A -->
+<section id="station-a">
+  <div class="container">
+    <span class="tag-pill">STATION A</span>
+    <h2>Integrated Self Check-in &amp; Baggage Drop</h2>
+    <div class="v3d" id="viewer-a">
+      <div class="v3d-stage">
+        <div class="v3d-loading">Loading 3D model…</div>
+        <div class="v3d-tip" hidden></div>
+        <div class="v3d-hint">🖱️ Drag to rotate · Scroll to zoom · Click a part</div>
+        <div class="v3d-bar">
+          <button type="button" class="v3d-btn primary" data-act="toggle">✦ Take apart</button>
+          <input type="range" class="v3d-slider" min="0" max="1" step="0.001" value="0" aria-label="Take apart amount">
+          <button type="button" class="v3d-btn" data-act="xray" title="See through the outer panels">👁 X-ray</button>
+          <button type="button" class="v3d-btn on" data-act="rotate" title="Turn automatically">⟳ Rotate</button>
+          <button type="button" class="v3d-btn" data-act="reset" title="Back to the start view">↺ Reset</button>
+        </div>
+      </div>
+      <aside class="v3d-side">
+        <div class="v3d-info"></div>
+        <h4>Parts</h4>
+        <ol class="v3d-parts"></ol>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- STATION B -->
+<section class="section-alt" id="station-b">
+  <div class="container">
+    <span class="tag-pill teal">STATION B</span>
+    <h2>Self-Immigration</h2>
+    <div class="v3d" id="viewer-b">
+      <div class="v3d-stage">
+        <div class="v3d-loading">Loading 3D model…</div>
+        <div class="v3d-tip" hidden></div>
+        <div class="v3d-hint">🖱️ Drag to rotate · Scroll to zoom · Click a part</div>
+        <div class="v3d-bar">
+          <button type="button" class="v3d-btn primary" data-act="toggle">✦ Take apart</button>
+          <input type="range" class="v3d-slider" min="0" max="1" step="0.001" value="0" aria-label="Take apart amount">
+          <button type="button" class="v3d-btn" data-act="xray" title="See through the outer panels">👁 X-ray</button>
+          <button type="button" class="v3d-btn on" data-act="rotate" title="Turn automatically">⟳ Rotate</button>
+          <button type="button" class="v3d-btn" data-act="reset" title="Back to the start view">↺ Reset</button>
+        </div>
+      </div>
+      <aside class="v3d-side">
+        <div class="v3d-info"></div>
+        <h4>Parts</h4>
+        <ol class="v3d-parts"></ol>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta-band">
+      <div><h2>Questions about the machines?</h2><p>Our assistant explains each station, its price and how to pay – instantly.</p></div>
+      <div class="btn-row"><button type="button" class="btn btn-light" data-chat="start">💬 Ask our assistant</button><button type="button" class="btn btn-light" data-chat="prices">💰 See prices</button></div>
+    </div>
+    <p class="hint" style="margin-top:1rem">3D models are concept visuals. Final dimensions and components are confirmed in your quotation.</p>
+  </div>
+</section>
+
+<script src="js/config.js?v=16"></script>
+<script src="js/main.js?v=16"></script>
+<script type="module">
+import { createViewer } from "./js/viewer3d.js?v=14";
+import { buildStationA, buildStationB } from "./js/models3d.js?v=14";
+const views = [["viewer-a", buildStationA], ["viewer-b", buildStationB]];
+views.forEach(([id, build]) => {
+  const el = document.getElementById(id);
+  try { createViewer(el, { build }); }
+  catch (e) {
+    console.error(e);
+    el.querySelector(".v3d-loading").textContent = "3D view is not supported on this device.";
+  }
+});
+</script>
+<script>
+// If the 3D libraries cannot load (no internet / very old browser)
+setTimeout(function () {
+  document.querySelectorAll(".v3d:not(.ready) .v3d-loading").forEach(function (l) {
+    l.textContent = "The 3D view could not load. Please check your internet connection and refresh the page.";
+  });
+}, 15000);
+</script>
+</body>
+</html>

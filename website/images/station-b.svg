@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" role="img" aria-label="Station B: self-immigration machine with camera">
+  <defs>
+    <linearGradient id="b2" x1="0" x2="1"><stop offset="0" stop-color="#e9eff6"/><stop offset="1" stop-color="#c9d6e4"/></linearGradient>
+    <linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12b5a6"/><stop offset="1" stop-color="#0f2c4c"/></linearGradient>
+  </defs>
+  <ellipse cx="180" cy="420" rx="140" ry="12" fill="#000" opacity=".18"/>
+  <rect x="90" y="30" width="180" height="384" rx="20" fill="url(#b2)"/>
+  <rect x="90" y="30" width="180" height="26" rx="13" fill="#0f2c4c"/>
+  <text x="180" y="48" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="#fff">TRAVELGATE · B</text>
+  <!-- camera -->
+  <rect x="150" y="66" width="60" height="22" rx="11" fill="#0a1f36"/>
+  <circle cx="180" cy="77" r="7" fill="#1f6feb"/><circle cx="180" cy="77" r="3" fill="#cfe0f3"/>
+  <text x="180" y="102" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9" fill="#5b6b7f">HD camera</text>
+  <!-- screen -->
+  <rect x="106" y="110" width="148" height="170" rx="8" fill="#0a1f36"/>
+  <rect x="112" y="116" width="136" height="158" rx="5" fill="url(#s2)"/>
+  <text x="180" y="138" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" fill="#e0f7f4">Face verification</text>
+  <circle cx="180" cy="186" r="34" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="180" cy="178" r="12" fill="#fff" opacity=".85"/>
+  <path d="M158 210 q22 -22 44 0" fill="#fff" opacity=".85"/>
+  <rect x="134" y="234" width="92" height="22" rx="6" fill="#fff"/>
+  <text x="180" y="249" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="700" fill="#0b8f83">✓ APPROVED</text>
+  <!-- receipt printer -->
+  <rect x="140" y="300" width="80" height="10" rx="3" fill="#0f2c4c"/>
+  <rect x="160" y="304" width="40" height="30" fill="#fff" stroke="#c9d6e4"/>
+  <line x1="166" y1="314" x2="194" y2="314" stroke="#c9d6e4"/><line x1="166" y1="322" x2="188" y2="322" stroke="#c9d6e4"/>
+  <text x="180" y="350" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9" fill="#5b6b7f">Immigration receipt</text>
+  <rect x="108" y="362" width="144" height="38" rx="8" fill="#dbe4ee"/>
+</svg>
