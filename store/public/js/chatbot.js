@@ -204,9 +204,9 @@
       label: ["🔧 Maintenance & support", "🔧 الصيانة والدعم"],
       text: function () {
         return AR()
-          ? "عقد الصيانة بيشمل:" + ul(["صيانة وقائية – فحوصات، معايرة الميزان، فحص الكاميرا والطابعات والسير والحساسات", "صيانة إصلاحية وإصلاحات متخصصة", "تحديثات السوفت وير", "<b>كل قطع الغيار</b> اللي تبوظ أو تستهلك (طابعات، سكانر، ميزان، قارئ، كاميرا) من غير تكلفة زيادة",
+          ? "عقد الصيانة بيشمل:" + ul(["صيانة وقائية – فحوصات، معايرة الميزان، فحص الكاميرا والطابعات والسير والحساسات", "صيانة إصلاحية وإصلاحات متخصصة", "تحديثات السوفت وير", "كمية سنوية من رولات الورق والتاج، بتتبعت كل شهرين", "<b>كل قطع الغيار</b> اللي تبوظ أو تستهلك (طابعات، سكانر، ميزان، قارئ، كاميرا) من غير تكلفة زيادة",
               "دعم فني في مواعيد العمل", "خصم 25 % على كل عقد لو 3 محطات أو أكتر"]) + "العطل اللي من ناحيتكم بنصلحه ببلاش لحد 25 % من سعر العقد في السنة، وبتدفعوا الزيادة بس. وعيوبنا إحنا في أول سنة داخلة في الضمان المجاني."
-          : "Our maintenance contract includes:" + ul(["Preventive maintenance – checks, scale calibration, camera, printer, conveyor and sensor inspection", "Corrective maintenance and specialized repairs", "Software updates",
+          : "Our maintenance contract includes:" + ul(["Preventive maintenance – checks, scale calibration, camera, printer, conveyor and sensor inspection", "Corrective maintenance and specialized repairs", "Software updates", "A yearly set of paper and bag-tag rolls, sent every 2 months",
               "<b>All replacement parts</b> that wear out or fail (printers, scanner, scale, reader, camera) at no extra cost", "Business-hours technical support", "25 % off each contract from 3 stations"]) + "Damage from your side is repaired free up to 25 % of the contract price a year; you pay only the cost above that. Faults that are ours are under the free 1-year warranty.";
       },
       next: ["warranty", "MNT_price", "MNT_remote"]

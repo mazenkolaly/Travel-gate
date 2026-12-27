@@ -7,7 +7,7 @@ const CATEGORIES = [
   ['machines', 'Self-service machines', 'Complete Travelgate stations for airports.'],
   ['software', 'Software & licences', 'The Travelgate Platform and its add-on modules.'],
   ['services', 'Services & support', 'Installation, training and maintenance contracts.'],
-  ['parts', 'Consumables', 'Boarding-pass paper and bag-tag rolls. Replacement parts are included in the maintenance contracts.'],
+  ['parts', 'Consumables', 'Boarding-pass paper and bag-tag rolls. A yearly set is included in the Station A maintenance contract.'],
 ];
 
 // [sku, slug, name, category, price, unit, stock, lead, featured, image, supplier]
