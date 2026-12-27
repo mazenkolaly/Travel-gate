@@ -7,7 +7,7 @@ and read the sales analytics.
 
 The store is the whole Travelgate website: home, machines in 3D, software, order & pay, shop, accounts and the staff dashboard.
 
-The store runs on the local computer (localhost). It can be put online again with `vercel.json`.
+Online: https://travelgate-store.vercel.app · Staff dashboard: https://travelgate-store.vercel.app/admin
 
 ## 1. Run it
 
