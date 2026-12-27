@@ -25,7 +25,7 @@
         '<div class="form-grid"><div class="field"><label for="rp">Password</label><input id="rp" type="password" required autocomplete="new-password"><small>10+ characters with upper-case, lower-case and a number.</small></div>' +
         '<div class="field"><label for="rp2">Repeat password</label><input id="rp2" type="password" required autocomplete="new-password"></div></div>' +
         '<div id="pwmeter" class="count"></div>' +
-        '<div id="rerr" class="msg err"></div><button class="btn btn-primary" style="width:100%">Create account</button>' +
+        '<div id="rerr" class="msg err"></div><p class="agree">By creating an account you accept the <a href="/privacy" target="_blank">Privacy Policy</a>.</p><button class="btn btn-primary" style="width:100%">Create account</button>' +
       "</form></div>";
     box.querySelector(".tabs").addEventListener("click", function (e) {
       var t = e.target.dataset.tab; if (!t) return;

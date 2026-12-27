@@ -1,0 +1,112 @@
+[
+ {
+  "task": "search",
+  "device": "desktop 1366px",
+  "success": true,
+  "actions": 2,
+  "klm_s": 9.1,
+  "system_s": 0.2,
+  "est_s": 9,
+  "notes": []
+ },
+ {
+  "task": "cart",
+  "device": "desktop 1366px",
+  "success": true,
+  "actions": 3,
+  "klm_s": 8.0,
+  "system_s": 0.1,
+  "est_s": 8,
+  "notes": []
+ },
+ {
+  "task": "register",
+  "device": "desktop 1366px",
+  "success": true,
+  "actions": 11,
+  "klm_s": 69.0,
+  "system_s": 0.0,
+  "est_s": 69,
+  "notes": [
+   "Weak password shown live: \"\u2717 10+ characters \u00b7 \u2713 lower-case \u00b7 \u2717 upper-case \u00b7 \u2717 number\""
+  ]
+ },
+ {
+  "task": "buy_po",
+  "device": "desktop 1366px",
+  "success": true,
+  "actions": 11,
+  "klm_s": 54.4,
+  "system_s": 0.3,
+  "est_s": 55,
+  "notes": [
+   "Message when PO number missing: \"Enter your government purchase-order number.\"",
+   "ordered: Station B, PO shown: True"
+  ]
+ },
+ {
+  "task": "status",
+  "device": "desktop 1366px",
+  "success": true,
+  "actions": 2,
+  "klm_s": 5.3,
+  "system_s": 0.1,
+  "est_s": 5,
+  "notes": []
+ },
+ {
+  "task": "search",
+  "device": "phone 390px",
+  "success": true,
+  "actions": 2,
+  "klm_s": 9.1,
+  "system_s": 0.1,
+  "est_s": 9,
+  "notes": []
+ },
+ {
+  "task": "cart",
+  "device": "phone 390px",
+  "success": true,
+  "actions": 3,
+  "klm_s": 8.0,
+  "system_s": 0.1,
+  "est_s": 8,
+  "notes": []
+ },
+ {
+  "task": "register",
+  "device": "phone 390px",
+  "success": true,
+  "actions": 11,
+  "klm_s": 69.0,
+  "system_s": 0.0,
+  "est_s": 69,
+  "notes": [
+   "Weak password shown live: \"\u2717 10+ characters \u00b7 \u2713 lower-case \u00b7 \u2717 upper-case \u00b7 \u2717 number\""
+  ]
+ },
+ {
+  "task": "buy_po",
+  "device": "phone 390px",
+  "success": true,
+  "actions": 12,
+  "klm_s": 57.1,
+  "system_s": 0.2,
+  "est_s": 57,
+  "notes": [
+   "Message when PO number missing: \"Enter your government purchase-order number.\"",
+   "ordered: Station B, PO shown: True"
+  ]
+ },
+ {
+  "task": "status",
+  "device": "phone 390px",
+  "success": true,
+  "actions": 2,
+  "klm_s": 5.3,
+  "system_s": 0.1,
+  "est_s": 5,
+  "notes": []
+ }
+]

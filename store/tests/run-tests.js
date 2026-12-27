@@ -95,6 +95,8 @@ class Client {
     r = await anon.req('POST', '/api/login', { email: 'buyer@cairo-airport.test', password: 'Buyer#2026test' }); ok(r.status === 401 && /locked|Too many/i.test(r.data.error), 'account locked after 5 wrong passwords');
     r = await c.req('GET', '/'); ok(/script-src/.test(r.headers.get('content-security-policy') || '') && r.headers.get('x-frame-options') === 'DENY', 'security headers');
 
+    r = await c.req('GET', '/privacy'); const r2 = await c.req('GET', '/refund'); ok(r.status === 200 && r2.status === 200, 'privacy and refund policy pages open');
+
     console.log('\nStaff');
     await staff.req('GET', '/api/me');
     r = await staff.req('POST', '/api/login', { email: 'admin@travelgate.test', password: 'Admin#2026test' }); ok(r.status === 200 && r.data.user.role === 'admin', 'staff signs in');

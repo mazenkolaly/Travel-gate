@@ -1,0 +1,56 @@
+<!doctype html><html><body style="margin:0">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Frame-by-frame renderer for the Station A / B videos (same look as the store's 3D viewer).
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { buildStationA, buildStationB } from "/public/js/models3d.js";
+const qs = new URLSearchParams(location.search);
+const which = qs.get("s"), W = +qs.get("w"), H = +qs.get("h"), A0 = +(qs.get("az") || 35), EL = +(qs.get("el") || 14);
+const LEN = 12, STAGGER = 0.6;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.setClearColor(0xffffff, 1);
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const key = new THREE.DirectionalLight(0xffffff, 1.3); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.radius = 4;
+scene.add(key, key.target);
+const rim = new THREE.DirectionalLight(0x9fd0ff, 0.6); rim.position.set(-4, 3, -3); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.35));
+const built = (which === "A" ? buildStationA : buildStationB)();
+scene.add(built.group);
+built.group.traverse(o => { if (o.isMesh && !(o.material && o.material.transparent)) { o.castShadow = true; o.receiveShadow = true; } });
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.13 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const parts = built.parts.map(p => ({ p, base: p.obj.position.clone(), dir: new THREE.Vector3(...p.explode), delay: p.delay || 0 }));
+const setK = T => parts.forEach(q => { const k = ease(clamp((T - q.delay * STAGGER) / (1 - STAGGER))); q.p.obj.position.copy(q.base).addScaledVector(q.dir, k); });
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.05, 80);
+const dirOf = az => new THREE.Vector3(Math.sin(az * Math.PI / 180) * Math.cos(EL * Math.PI / 180), Math.sin(EL * Math.PI / 180), Math.cos(az * Math.PI / 180) * Math.cos(EL * Math.PI / 180));
+// framing for a state: one target + distance that fits at every angle
+function framing(T) {
+  setK(T); built.group.updateMatrixWorld(true); const box = new THREE.Box3().setFromObject(built.group), c = box.getCenter(new THREE.Vector3());
+  const corners = []; for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) corners.push(new THREE.Vector3(x, y, z));
+  let best = 0;
+  for (let a = 0; a < 360; a += 15) { let d = box.getBoundingSphere(new THREE.Sphere()).radius * 3;
+    for (let it = 0; it < 25; it++) { cam.position.copy(c).addScaledVector(dirOf(a), d); cam.lookAt(c); cam.updateMatrixWorld();
+      const m = Math.max(...corners.map(v => { const p = v.clone().project(cam); return Math.max(Math.abs(p.x), Math.abs(p.y)); })); d *= m / 0.9; }
+    best = Math.max(best, d); }
+  return { c, d: best };
+}
+const F0 = framing(0), F1 = framing(1);
+key.target.position.copy(F1.c); key.position.copy(F1.c).add(new THREE.Vector3(0.35, 1, 0.45).normalize().multiplyScalar(F1.d * 1.2)); key.shadow.camera.left = key.shadow.camera.bottom = -F1.d; key.shadow.camera.right = key.shadow.camera.top = F1.d; key.shadow.camera.updateProjectionMatrix();
+// timeline: 0-2.5 assembled, 2.5-5 apart, 5-8.5 hold, 8.5-11 back together, 11-12 assembled; one full turn in 12 s
+const explodeAt = t => t < 2.5 ? 0 : t < 5 ? (t - 2.5) / 2.5 : t < 8.5 ? 1 : t < 11 ? 1 - (t - 8.5) / 2.5 : 0;
+window.frame = (t, q = 0.9) => {
+  const T = explodeAt(t); setK(T);
+  const z = ease(clamp(T)), c = F0.c.clone().lerp(F1.c, z), d = F0.d + (F1.d - F0.d) * z;
+  cam.position.copy(c).addScaledVector(dirOf(A0 + 360 * t / LEN), d); cam.lookAt(c); cam.updateMatrixWorld();
+  renderer.render(scene, cam);
+  return renderer.domElement.toDataURL("image/jpeg", q);
+};
+window.READY = true;
+</script></body></html>

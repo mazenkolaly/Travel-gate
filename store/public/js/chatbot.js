@@ -316,6 +316,27 @@
       },
       next: ["prices", "contact"]
     },
+    // ---------- store policies
+    refund: {
+      label: ["↩️ Cancel & refund", "↩️ الإلغاء والاسترجاع"],
+      text: function () {
+        return (AR()
+          ? ul(["<b>قبل الشحن:</b> تقدر تلغي الطلب وترجع فلوسك كاملة", "<b>المستهلكات:</b> ترجع خلال 14 يوم لو العلبة مقفولة", "<b>المحطات:</b> خلال 14 يوم من التسليم لو لسه متركبتش", "<b>منتج معيوب:</b> بلّغنا خلال 14 يوم وبنصلحه أو نبدله أو نرجع المبلغ على حسابنا", "الكسر بسبب حادثة أو سوء استخدام مش داخل"])
+          : ul(["<b>Before shipping:</b> cancel and get a full refund", "<b>Consumables:</b> return within 14 days, unopened", "<b>Stations:</b> within 14 days of delivery if not yet installed", "<b>Faulty product:</b> tell us within 14 days and we repair, replace or refund at our cost", "Accidental damage and misuse are not covered"])) +
+          storeLink("/refund", "Read the full refund policy", "اقرا سياسة الاسترجاع كاملة");
+      },
+      next: ["privacy", "maintenance", "contact"]
+    },
+    privacy: {
+      label: ["🔏 Privacy", "🔏 الخصوصية"],
+      text: function () {
+        return (AR()
+          ? ul(["بنطلب بيانات الطلب بس: الاسم والجهة والإيميل والتليفون وعنوان التسليم", "رقم الكارت مش بيتخزن – آخر 4 أرقام بس", "الباسورد متخزن مشفّر (hash)", "مفيش كوكيز إعلانات ومش بنبيع بياناتك", "تقدر تطلب تشوف بياناتك أو تعدلها أو تمسحها"])
+          : ul(["We ask only for order details: name, organisation, e-mail, phone and delivery address", "Card numbers are never stored – only the last four digits", "Passwords are saved as a hash", "No advertising cookies, and we do not sell your data", "You can ask to see, correct or delete your data"])) +
+          storeLink("/privacy", "Read the full privacy policy", "اقرا سياسة الخصوصية كاملة");
+      },
+      next: ["refund", "security", "contact"]
+    },
     // ---------- contact
     contact: {
       label: ["📞 Talk to our team", "📞 كلّم فريقنا"],
@@ -335,6 +356,8 @@
   // free text → topic (English and Arabic words)
   var PRICE = "price|cost|how much|سعر|بكام|تكلف|كام";
   var KEYWORDS = [
+    ["refund", /refund|money back|cancel|return (policy|it|the|my|a )|can i return|استرجاع|استرداد|ارجع|أرجع|مرتجع|فلوسي|الغي|ألغي|الغاء|إلغاء/i],
+    ["privacy", /privacy|personal data|my data|cookie|خصوصيه|خصوصية|بياناتي|كوكيز/i],
     ["prices", /quot|عرض سعر|عرض اسعار|عرض أسعار|offer/i],
     ["A_price", new RegExp("(station\\s*a|check.?in|baggage|bag drop|شنط|تشيك|الأول|المحطة a|محطة a).*(" + PRICE + ")|(" + PRICE + ").*(station\\s*a|check.?in|baggage|شنط|تشيك|محطة a)", "i")],
     ["B_price", new RegExp("(station\\s*b|immigration|passport|هجرة|جواز|الجوازات|محطة b).*(" + PRICE + ")|(" + PRICE + ").*(station\\s*b|immigration|هجرة|جواز|محطة b)", "i")],
@@ -502,6 +525,9 @@
   function understand(raw) {
     var t = NORM(raw);
     var intent = null;
+    // store policies
+    if (/refund|money back|cancel|return policy|return (it|the|my|a )|can i return|استرجاع|استرداد|مرتجع|ارجع|فلوسي|الغي|الغاء/.test(t)) { show("refund"); return true; }
+    if (/privacy|personal data|my data|cookie|خصوصي|بياناتي|كوكيز/.test(t)) { show("privacy"); return true; }
     for (var i = 0; i < INTENTS.length; i++) if (INTENTS[i][1].test(t)) { intent = INTENTS[i][0]; break; }
     var found = findProducts(t);
     var cat = null; Object.keys(CAT_RX).some(function (c) { if (CAT_RX[c].test(t)) { cat = c; return true; } return false; });

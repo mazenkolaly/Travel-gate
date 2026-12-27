@@ -187,3 +187,21 @@ table.list th { background: none; color: var(--muted); }
 
 /* multi-station maintenance discount row */
 .sum.disc { color: #1e9e6a; font-weight: 700; }
+
+/* ---------- Policy pages ---------- */
+.policy { display: grid; grid-template-columns: 240px 1fr; gap: 3rem; padding-top: 3rem; padding-bottom: 4rem; align-items: start; }
+.policy article section { padding: 0; margin: 0 0 2.4rem; scroll-margin-top: 110px; }
+.policy h2 { font-size: 1.35rem; margin: 0 0 .7rem; }
+.policy article ul, .policy article ol { padding-left: 1.3rem; margin: .4rem 0 .9rem; }
+.policy article li { margin-bottom: .35rem; }
+.policy-toc { position: sticky; top: 110px; font-size: .92rem; }
+.policy-toc ol { padding-left: 1.2rem; margin: .6rem 0 1rem; }
+.policy-toc li { margin-bottom: .4rem; }
+.policy-toc p { color: var(--muted); font-size: .85rem; }
+.policy .tbl { overflow-x: auto; margin: .6rem 0 1rem; }
+.policy table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+.policy th, .policy td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bottom: 1px solid #dfe6ee; }
+.policy th { background: #eef3f9; color: var(--navy); }
+.policy .note { background: #fff6dd; border-radius: 10px; padding: .8rem 1rem; }
+.agree { font-size: .88rem; color: var(--muted); margin: .2rem 0 .8rem; }
+@media (max-width: 860px) { .policy { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2rem; } .policy-toc { position: static; } }
