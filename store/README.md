@@ -23,7 +23,7 @@ The browser opens at http://localhost:3100.
 | Product detail | http://localhost:3100/product/station-b |
 | Cart | http://localhost:3100/cart |
 | My account (register, sign in, profile, orders) | http://localhost:3100/account |
-| Privacy Policy · Refund & Cancellation Policy | http://localhost:3100/privacy · http://localhost:3100/refund |
+| Privacy · Refund & Cancellation · Warranty | http://localhost:3100/privacy · /refund · /warranty |
 | Staff admin dashboard | http://localhost:3100/admin |
 | Campaign landing page | http://localhost:3100/offer/pilot?utm_campaign=pilot-launch |
 

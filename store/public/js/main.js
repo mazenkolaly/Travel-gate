@@ -86,6 +86,7 @@
         '<li><a href="/payment">Order &amp; pay</a></li>' +
         '<li><a href="/privacy">Privacy Policy</a></li>' +
         '<li><a href="/refund">Refund &amp; Cancellation</a></li>' +
+        '<li><a href="/warranty">Warranty</a></li>' +
       "</ul></div>" +
       "<div><h4>Contact</h4><ul>" +
         '<li>📞 <a href="' + telHref + '">' + C.phone + "</a></li>" +

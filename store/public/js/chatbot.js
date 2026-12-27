@@ -204,12 +204,12 @@
       label: ["🔧 Maintenance & support", "🔧 الصيانة والدعم"],
       text: function () {
         return AR()
-          ? "عقد الصيانة بيشمل:" + ul(["صيانة وقائية – فحوصات، معايرة الميزان، فحص الكاميرا والطابعات والسير والحساسات", "صيانة إصلاحية وإصلاحات متخصصة", "<b>كل قطع الغيار</b> اللي تبوظ أو تستهلك (طابعات، سكانر، ميزان، قارئ، كاميرا) من غير تكلفة زيادة",
-              "دعم فني في مواعيد العمل", "خصم 25 % على كل عقد لو 3 محطات أو أكتر"]) + "الكسر بسبب حادثة أو سوء استخدام مش داخل في العقد – ساعتها المحطة بتتغير."
-          : "Our maintenance contract includes:" + ul(["Preventive maintenance – checks, scale calibration, camera, printer, conveyor and sensor inspection", "Corrective maintenance and specialized repairs",
-              "<b>All replacement parts</b> that wear out or fail (printers, scanner, scale, reader, camera) at no extra cost", "Business-hours technical support", "25 % off each contract from 3 stations"]) + "Damage from accidents or misuse is not covered – in that case the station is replaced.";
+          ? "عقد الصيانة بيشمل:" + ul(["صيانة وقائية – فحوصات، معايرة الميزان، فحص الكاميرا والطابعات والسير والحساسات", "صيانة إصلاحية وإصلاحات متخصصة", "تحديثات السوفت وير", "<b>كل قطع الغيار</b> اللي تبوظ أو تستهلك (طابعات، سكانر، ميزان، قارئ، كاميرا) من غير تكلفة زيادة",
+              "دعم فني في مواعيد العمل", "خصم 25 % على كل عقد لو 3 محطات أو أكتر"]) + "العطل اللي من ناحيتكم بنصلحه ببلاش لحد 25 % من سعر العقد في السنة، وبتدفعوا الزيادة بس. وعيوبنا إحنا في أول سنة داخلة في الضمان المجاني."
+          : "Our maintenance contract includes:" + ul(["Preventive maintenance – checks, scale calibration, camera, printer, conveyor and sensor inspection", "Corrective maintenance and specialized repairs", "Software updates",
+              "<b>All replacement parts</b> that wear out or fail (printers, scanner, scale, reader, camera) at no extra cost", "Business-hours technical support", "25 % off each contract from 3 stations"]) + "Damage from your side is repaired free up to 25 % of the contract price a year; you pay only the cost above that. Faults that are ours are under the free 1-year warranty.";
       },
-      next: ["MNT_price", "MNT_remote", "install"]
+      next: ["warranty", "MNT_price", "MNT_remote"]
     },
     MNT_price: {
       label: ["How much is maintenance?", "الصيانة بكام؟"],
@@ -321,11 +321,21 @@
       label: ["↩️ Cancel & refund", "↩️ الإلغاء والاسترجاع"],
       text: function () {
         return (AR()
-          ? ul(["<b>قبل الشحن:</b> تقدر تلغي الطلب وترجع فلوسك كاملة", "<b>المستهلكات:</b> ترجع خلال 14 يوم لو العلبة مقفولة", "<b>المحطات:</b> خلال 14 يوم من التسليم لو لسه متركبتش", "<b>منتج معيوب:</b> بلّغنا خلال 14 يوم وبنصلحه أو نبدله أو نرجع المبلغ على حسابنا", "الكسر بسبب حادثة أو سوء استخدام مش داخل"])
-          : ul(["<b>Before shipping:</b> cancel and get a full refund", "<b>Consumables:</b> return within 14 days, unopened", "<b>Stations:</b> within 14 days of delivery if not yet installed", "<b>Faulty product:</b> tell us within 14 days and we repair, replace or refund at our cost", "Accidental damage and misuse are not covered"])) +
+          ? ul(["<b>قبل الشحن:</b> تقدر تلغي الطلب وترجع فلوسك كاملة", "<b>المستهلكات:</b> ترجع خلال 14 يوم لو العلبة مقفولة", "<b>المحطات:</b> خلال 14 يوم من التسليم لو لسه متركبتش", "<b>منتج معيوب:</b> خلال 14 يوم من التسليم بنصلحه أو نبدله أو نرجع المبلغ على حسابنا، والمحطات عليها ضمان سنة ببلاش", "العطل اللي من ناحيتكم مش بيرجع فلوسه"])
+          : ul(["<b>Before shipping:</b> cancel and get a full refund", "<b>Consumables:</b> return within 14 days, unopened", "<b>Stations:</b> within 14 days of delivery if not yet installed", "<b>Faulty product:</b> within 14 days of delivery we repair, replace or refund at our cost; stations also have a free 1-year warranty", "Damage from your side is not refunded"])) +
           storeLink("/refund", "Read the full refund policy", "اقرا سياسة الاسترجاع كاملة");
       },
-      next: ["privacy", "maintenance", "contact"]
+      next: ["warranty", "privacy", "contact"]
+    },
+    warranty: {
+      label: ["🛡️ Warranty", "🛡️ الضمان"],
+      text: function () {
+        return (AR()
+          ? "كل محطة عليها <b>ضمان سنة ببلاش من يوم التركيب</b>:" + ul(["<b>العيب من عندنا</b> (قطعة أو سوفت وير): بنصلح أو نبدل على حسابنا", "<b>العطل من ناحيتكم ومعاكم عقد صيانة:</b> ببلاش لحد 25 % من سعر العقد في السنة، وبتدفعوا الزيادة بس", "<b>العطل من ناحيتكم ومن غير عقد:</b> بتدفعوا التكلفة كاملة", "السيستم بتاعنا بيتابع حالة القطع، وبنبعتلكم تقرير بالسبب قبل أي حساب"])
+          : "Every station has a <b>free 1-year warranty from the installation day</b>:" + ul(["<b>Our fault</b> (part or software): we repair or replace at our cost", "<b>Your side, with a maintenance contract:</b> free up to 25 % of the contract price a year; you pay only the rest", "<b>Your side, without a contract:</b> you pay the full cost", "Our platform follows every part, and you get a report with the cause before any charge"])) +
+          storeLink("/warranty", "Read the full warranty", "اقرا الضمان كامل");
+      },
+      next: ["maintenance", "refund", "contact"]
     },
     privacy: {
       label: ["🔏 Privacy", "🔏 الخصوصية"],
@@ -356,6 +366,7 @@
   // free text → topic (English and Arabic words)
   var PRICE = "price|cost|how much|سعر|بكام|تكلف|كام";
   var KEYWORDS = [
+    ["warranty", /warrant|guarantee|ضمان/i],
     ["refund", /refund|money back|cancel|return (policy|it|the|my|a )|can i return|استرجاع|استرداد|ارجع|أرجع|مرتجع|فلوسي|الغي|ألغي|الغاء|إلغاء/i],
     ["privacy", /privacy|personal data|my data|cookie|خصوصيه|خصوصية|بياناتي|كوكيز/i],
     ["prices", /quot|عرض سعر|عرض اسعار|عرض أسعار|offer/i],
@@ -526,6 +537,7 @@
     var t = NORM(raw);
     var intent = null;
     // store policies
+    if (/warrant|guarantee|ضمان|مضمون|who pays|مين (بيدفع|هيدفع|يدفع)|misuse|accident|سوء استخدام|حادثه/.test(t)) { show("warranty"); return true; }
     if (/refund|money back|cancel|return policy|return (it|the|my|a )|can i return|استرجاع|استرداد|مرتجع|ارجع|فلوسي|الغي|الغاء/.test(t)) { show("refund"); return true; }
     if (/privacy|personal data|my data|cookie|خصوصي|بياناتي|كوكيز/.test(t)) { show("privacy"); return true; }
     for (var i = 0; i < INTENTS.length; i++) if (INTENTS[i][1].test(t)) { intent = INTENTS[i][0]; break; }
@@ -535,8 +547,8 @@
 
     // spare parts are not sold one by one: they are part of the maintenance contracts
     if (/spare|replacement part|broken|faulty|printer|scanner|scale|camera|reader|sensor|قطع غيار|قطع الغيار|قطعه|عطلان|بايظ|باظ|طابعه|سكانر|ميزان|كاميرا|قارئ|حساس/.test(t) && !/paper|roll|tag roll|ورق|رول/.test(t) && !/station (a|b) (price|cost)/.test(t)) {
-      botSay(tr("We don't sell replacement parts one by one: <b>every part that wears out or fails is replaced free under the maintenance contract</b> (printers, scanner, scale, reader, camera, sensors). Damage from accidents or misuse is not covered. Contracts: Station A <b>" + money("maintenance-station-a") + "</b> / year, Station B <b>" + money("maintenance-station-b") + "</b> / year – 25 % off each from 3 stations.",
-        "مش بنبيع قطع الغيار لوحدها: <b>أي قطعة تبوظ أو تستهلك بتتغير ببلاش ضمن عقد الصيانة</b> (الطابعات، السكانر، الميزان، القارئ، الكاميرا، الحساسات). الكسر بسبب حادثة أو سوء استخدام مش داخل. العقود: المحطة A <b>" + money("maintenance-station-a") + "</b> في السنة، والمحطة B <b>" + money("maintenance-station-b") + "</b> في السنة – وخصم 25 % على كل عقد من 3 محطات."),
+      botSay(tr("We don't sell replacement parts one by one. In the <b>first year after installation</b>, a part that fails because of us is replaced free under the <b>warranty</b>. With a <b>maintenance contract</b>, worn and failed parts are always free, and damage from your side is free up to a yearly limit. Without a contract, repairs from your side are paid in full. Contracts: Station A <b>" + money("maintenance-station-a") + "</b> / year, Station B <b>" + money("maintenance-station-b") + "</b> / year – 25 % off each from 3 stations.",
+        "مش بنبيع قطع الغيار لوحدها. في <b>أول سنة من التركيب</b>، القطعة اللي تبوظ بسببنا بتتغير ببلاش في <b>الضمان</b>. ومع <b>عقد الصيانة</b>، القطع اللي تستهلك أو تبوظ ببلاش دايمًا، والعطل اللي من ناحيتكم ببلاش لحد مبلغ معين في السنة. من غير عقد، العطل اللي من ناحيتكم بتدفعوه كامل. العقود: المحطة A <b>" + money("maintenance-station-a") + "</b> في السنة، والمحطة B <b>" + money("maintenance-station-b") + "</b> في السنة – وخصم 25 % على كل عقد من 3 محطات."),
         function () { setDyn([{ l: BY["maintenance-station-a"].name, f: function () { answerProduct(BY["maintenance-station-a"], "info"); } }, { l: BY["maintenance-station-b"].name, f: function () { answerProduct(BY["maintenance-station-b"], "info"); } }]); });
       return true;
     }
